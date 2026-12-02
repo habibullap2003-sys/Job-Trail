@@ -1,0 +1,126 @@
+.landing-cta {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  overflow: hidden;
+  padding: 66px 24px 72px;
+  background: linear-gradient(115deg, #5546d8 0%, #6352e8 46%, #3478f6 100%);
+  color: #fff;
+  text-align: center;
+  isolation: isolate;
+}
+
+.landing-cta::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 2% 110%, #ff795e42, transparent 33%),
+    radial-gradient(ellipse at 100% -5%, #a78bfa59, transparent 32%);
+  content: "";
+}
+
+.landing-cta-orbit {
+  position: absolute;
+  z-index: -1;
+  width: 240px;
+  height: 240px;
+  border: 1px solid #ffffff2b;
+  border-radius: 50%;
+}
+
+.landing-cta-orbit-one {
+  top: -150px;
+  left: 9%;
+  box-shadow: 0 0 0 25px #ffffff0b, 0 0 0 52px #ffffff08;
+}
+
+.landing-cta-orbit-two {
+  right: 7%;
+  bottom: -180px;
+  width: 280px;
+  height: 280px;
+  box-shadow: 0 0 0 30px #ffffff0b, 0 0 0 64px #ffffff08;
+}
+
+.landing-cta-icon {
+  display: grid;
+  width: 45px;
+  height: 45px;
+  place-items: center;
+  margin-bottom: 14px;
+  border: 1px solid #ffffff4d;
+  border-radius: 14px;
+  background: #ffffff1f;
+  color: #fff;
+}
+
+.landing-cta-eyebrow {
+  color: #e0dcff;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.landing-cta h2 {
+  max-width: 700px;
+  margin: 10px 0 11px;
+  font-size: clamp(29px, 4.5vw, 43px);
+  font-weight: 800;
+  letter-spacing: -1.7px;
+  line-height: 1.2;
+}
+
+.landing-cta > p:not(.landing-cta-eyebrow) {
+  max-width: 570px;
+  color: #e9e7ff;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.landing-cta-button {
+  display: inline-flex;
+  min-height: 47px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 21px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 20px #20175b2e;
+  color: #4a3ac5;
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 160ms ease, background-color 160ms ease;
+}
+
+.landing-cta-button:hover {
+  transform: translateY(-2px);
+  background: #f3f1ff;
+}
+
+@media (max-width: 560px) {
+  .landing-cta {
+    padding: 55px 20px 59px;
+  }
+
+  .landing-cta h2 {
+    font-size: 32px;
+  }
+
+  .landing-cta > p:not(.landing-cta-eyebrow) {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-cta-button {
+    transition: none;
+  }
+
+  .landing-cta-button:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,21 @@
+:root {
+  color-scheme: light;
+  --page-background: #f6f5ff;
+  --surface: #ffffff;
+  --surface-muted: #f1f0fb;
+  --text-primary: #202033;
+  --text-secondary: #77778b;
+  --text-tertiary: #9999aa;
+  --accent: #5546d8;
+  --accent-strong: #4537c4;
+  --accent-soft: #efedff;
+  --electric-blue: #3478f6;
+  --coral: #ff795e;
+  --lavender: #a78bfa;
+  --border: #e9e7f2;
+  --shadow-card: 0 22px 64px #29204414;
+  --shadow-soft: 0 8px 26px #2920440d;
+  --radius-card: 18px;
+  --font-body: "Inter", sans-serif;
+  --font-heading: "Plus Jakarta Sans", sans-serif;
+}

@@ -1,0 +1,116 @@
+.site-footer {
+  padding: 48px max(24px, calc((100% - 1200px) / 2)) 18px;
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+
+.site-footer-main {
+  display: flex;
+  justify-content: space-between;
+  gap: 48px;
+  padding-bottom: 38px;
+}
+
+.site-footer-brand {
+  max-width: 250px;
+}
+
+.site-footer-brand > p {
+  margin-top: 13px;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.site-footer-brand > span {
+  display: inline-block;
+  margin-top: 7px;
+  color: var(--text-tertiary);
+  font-size: 10px;
+}
+
+.site-footer-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(120px, 1fr));
+  gap: clamp(24px, 5vw, 72px);
+}
+
+.site-footer-links > div {
+  display: grid;
+  align-content: start;
+  gap: 11px;
+}
+
+.site-footer-links h2 {
+  margin-bottom: 2px;
+  color: var(--text-primary);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.site-footer-links a {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.site-footer-links a:hover {
+  color: var(--accent);
+}
+
+.site-footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--text-tertiary);
+  font-size: 11px;
+}
+
+.site-footer-bottom p:last-child {
+  text-align: right;
+}
+
+@media (max-width: 720px) {
+  .site-footer {
+    padding: 38px 24px 18px;
+  }
+
+  .site-footer-main {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .site-footer-links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (max-width: 500px) {
+  .site-footer {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .site-footer-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 24px;
+  }
+
+  .site-footer-bottom {
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .site-footer-bottom p:last-child {
+    text-align: left;
+  }
+}

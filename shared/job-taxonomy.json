@@ -1,0 +1,596 @@
+{
+  "version": 1,
+  "defaults": {
+    "country": {
+      "code": "IN",
+      "name": "India"
+    },
+    "experienceLevels": [
+      "Students",
+      "Freshers",
+      "0-1 Years",
+      "0-2 Years",
+      "1-3 Years",
+      "3-5 Years",
+      "5-10 Years",
+      "Experienced Professionals",
+      "Senior Professionals",
+      "Management",
+      "Executive"
+    ],
+    "employmentTypes": [
+      "Full-time",
+      "Part-time",
+      "Internship",
+      "Paid Internship",
+      "Unpaid Internship",
+      "Apprenticeship",
+      "Graduate Apprenticeship",
+      "Contract",
+      "Temporary",
+      "Permanent",
+      "Freelance",
+      "Remote",
+      "Hybrid",
+      "On-site",
+      "Walk-in",
+      "Trainee",
+      "Government Recruitment"
+    ]
+  },
+  "industries": [
+    {
+      "id": "it-software",
+      "name": "IT and Software",
+      "description": "Software, web, mobile, infrastructure, and technical support roles.",
+      "keywords": ["IT", "software", "technology", "developer", "programming", "computer science"],
+      "skills": ["Programming", "Problem solving", "Version control", "Software development"],
+      "qualifications": ["Computer Science", "Information Technology", "Relevant engineering degree", "Equivalent experience"],
+      "subcategories": [
+        { "id": "software-development", "name": "Software Development", "jobTitles": ["Software Developer", "Java Developer", "Python Developer", "Node.js Developer"], "keywords": ["software engineer", "application development", "backend"] },
+        { "id": "frontend-react", "name": "Frontend and React", "jobTitles": ["Frontend Developer", "React Developer", "Web Developer", "UI Developer"], "keywords": ["frontend", "React", "JavaScript", "web interface"] },
+        { "id": "full-stack", "name": "Full Stack Development", "jobTitles": ["Full Stack Developer", "Web Application Engineer"], "keywords": ["full stack", "frontend backend", "web application"] },
+        { "id": "mobile-development", "name": "Mobile Development", "jobTitles": ["Mobile Developer", "Android Developer", "iOS Developer"], "keywords": ["Android", "iOS", "mobile application"] },
+        { "id": "devops-cloud", "name": "DevOps and Cloud", "jobTitles": ["DevOps Engineer", "Cloud Engineer", "Site Reliability Engineer"], "keywords": ["DevOps", "cloud", "infrastructure", "SRE"] },
+        { "id": "technical-support", "name": "Technical Support", "jobTitles": ["Technical Support Engineer", "IT Support Specialist"], "keywords": ["help desk", "IT support", "troubleshooting"] }
+      ]
+    },
+    {
+      "id": "engineering-core",
+      "name": "Engineering and Core Industries",
+      "description": "Cross-discipline engineering, design, production, and maintenance opportunities.",
+      "keywords": ["engineering", "engineer", "core industry", "graduate engineer"],
+      "skills": ["Technical drawing", "Root-cause analysis", "Safety", "Project coordination"],
+      "qualifications": ["Engineering degree or diploma", "Trade qualification", "Relevant technical experience"],
+      "subcategories": [
+        { "id": "graduate-engineer", "name": "Graduate Engineering", "jobTitles": ["Graduate Engineer Trainee", "Engineering Trainee", "Junior Engineer"], "keywords": ["GET", "graduate trainee", "fresher engineer"] },
+        { "id": "design-engineering", "name": "Design Engineering", "jobTitles": ["Design Engineer", "Product Design Engineer"], "keywords": ["engineering design", "CAD", "product design"] },
+        { "id": "production-engineering", "name": "Production Engineering", "jobTitles": ["Production Engineer", "Manufacturing Engineer"], "keywords": ["production", "manufacturing process", "plant"] }
+      ]
+    },
+    {
+      "id": "chemical-engineering",
+      "name": "Chemical and Process Engineering",
+      "description": "Chemical plants, process design, production, safety, and materials roles.",
+      "keywords": ["chemical", "process", "petrochemical", "refinery", "plant", "water treatment"],
+      "skills": ["Process calculations", "P&ID", "Process safety", "Quality control"],
+      "qualifications": ["Chemical Engineering", "Process Engineering", "Chemistry", "Relevant diploma"],
+      "subcategories": [
+        { "id": "chemical-engineering-roles", "name": "Chemical Engineering", "jobTitles": ["Chemical Engineer", "Graduate Chemical Engineer"], "keywords": ["chemical engineering", "chemical plant"] },
+        { "id": "process-engineering", "name": "Process Engineering", "jobTitles": ["Process Engineer", "Process Design Engineer"], "keywords": ["process design", "process optimization", "P&ID"] },
+        { "id": "production-quality", "name": "Production and Quality", "jobTitles": ["Production Engineer", "Quality Control Engineer", "Quality Assurance Engineer"], "keywords": ["production", "QC", "QA", "quality control"] },
+        { "id": "plant-safety", "name": "Plant and Safety", "jobTitles": ["Plant Engineer", "Safety Engineer", "Water Treatment Engineer"], "keywords": ["plant operations", "HSE", "water treatment"] },
+        { "id": "chemical-research", "name": "Chemical Research", "jobTitles": ["R&D Engineer", "Petrochemical Engineer", "Refinery Engineer"], "keywords": ["research", "petrochemical", "refinery"] }
+      ]
+    },
+    {
+      "id": "oil-gas",
+      "name": "Oil and Gas",
+      "description": "Exploration, drilling, production, refining, and energy services.",
+      "keywords": ["oil", "gas", "energy", "upstream", "downstream", "drilling"],
+      "skills": ["Process safety", "Asset integrity", "Field operations", "Instrumentation"],
+      "qualifications": ["Petroleum Engineering", "Chemical Engineering", "Mechanical Engineering", "Geoscience"],
+      "subcategories": [
+        { "id": "upstream", "name": "Exploration and Production", "jobTitles": ["Drilling Engineer", "Production Engineer", "Petroleum Engineer"], "keywords": ["upstream", "drilling", "reservoir"] },
+        { "id": "refining", "name": "Refining and Processing", "jobTitles": ["Refinery Engineer", "Process Engineer", "Operations Engineer"], "keywords": ["refinery", "LNG", "processing"] },
+        { "id": "oil-gas-hse", "name": "Oil and Gas Safety", "jobTitles": ["HSE Engineer", "Safety Officer", "Asset Integrity Engineer"], "keywords": ["HSE", "asset integrity", "offshore safety"] }
+      ]
+    },
+    {
+      "id": "manufacturing",
+      "name": "Manufacturing",
+      "description": "Factory production, industrial engineering, maintenance, and quality.",
+      "keywords": ["manufacturing", "factory", "industrial", "production", "assembly"],
+      "skills": ["Lean manufacturing", "Production planning", "Quality systems", "Maintenance"],
+      "qualifications": ["Engineering degree or diploma", "Industrial training", "Relevant trade qualification"],
+      "subcategories": [
+        { "id": "manufacturing-engineering", "name": "Manufacturing Engineering", "jobTitles": ["Manufacturing Engineer", "Industrial Engineer"], "keywords": ["manufacturing process", "lean", "plant"] },
+        { "id": "production-operations", "name": "Production Operations", "jobTitles": ["Production Supervisor", "Production Planner", "Machine Operator"], "keywords": ["production line", "shift", "assembly"] },
+        { "id": "maintenance", "name": "Maintenance", "jobTitles": ["Maintenance Engineer", "Maintenance Technician"], "keywords": ["preventive maintenance", "breakdown", "equipment"] }
+      ]
+    },
+    {
+      "id": "automotive",
+      "name": "Automobile and Automotive",
+      "description": "Vehicle design, manufacturing, service, testing, and mobility technology.",
+      "keywords": ["automotive", "automobile", "vehicle", "EV", "auto"],
+      "skills": ["CAD", "Vehicle systems", "Testing", "Manufacturing quality"],
+      "qualifications": ["Automobile Engineering", "Mechanical Engineering", "Electrical Engineering", "Relevant diploma"],
+      "subcategories": [
+        { "id": "automotive-design", "name": "Automotive Design", "jobTitles": ["Automotive Engineer", "Vehicle Design Engineer"], "keywords": ["vehicle design", "CAD", "automotive systems"] },
+        { "id": "automotive-production", "name": "Automotive Production", "jobTitles": ["Automotive Production Engineer", "Assembly Engineer"], "keywords": ["automotive manufacturing", "assembly"] },
+        { "id": "electric-vehicles", "name": "Electric Vehicles", "jobTitles": ["EV Engineer", "Battery Systems Engineer"], "keywords": ["electric vehicle", "battery", "EV"] },
+        { "id": "automotive-service", "name": "Automotive Service", "jobTitles": ["Automotive Technician", "Service Engineer"], "keywords": ["vehicle service", "diagnostics", "repair"] }
+      ]
+    },
+    {
+      "id": "electrical-electronics",
+      "name": "Electrical and Electronics",
+      "description": "Power, electronics, controls, embedded systems, and instrumentation.",
+      "keywords": ["electrical", "electronics", "instrumentation", "power", "embedded", "PLC"],
+      "skills": ["Circuit design", "PLC", "Control systems", "Electrical safety"],
+      "qualifications": ["Electrical Engineering", "Electronics Engineering", "Instrumentation Engineering", "Relevant diploma"],
+      "subcategories": [
+        { "id": "electrical-engineering", "name": "Electrical Engineering", "jobTitles": ["Electrical Engineer", "Power Systems Engineer"], "keywords": ["electrical systems", "power systems"] },
+        { "id": "electronics-engineering", "name": "Electronics Engineering", "jobTitles": ["Electronics Engineer", "Embedded Engineer"], "keywords": ["electronics", "embedded systems", "PCB"] },
+        { "id": "controls-instrumentation", "name": "Controls and Instrumentation", "jobTitles": ["Instrumentation Engineer", "Control Engineer", "PLC Engineer"], "keywords": ["instrumentation", "PLC", "SCADA", "control systems"] }
+      ]
+    },
+    {
+      "id": "mechanical-engineering",
+      "name": "Mechanical Engineering",
+      "description": "Mechanical design, HVAC, production, maintenance, and equipment engineering.",
+      "keywords": ["mechanical", "HVAC", "CAD", "maintenance", "manufacturing"],
+      "skills": ["CAD", "Thermodynamics", "Equipment maintenance", "Design for manufacturing"],
+      "qualifications": ["Mechanical Engineering", "Automobile Engineering", "Relevant diploma"],
+      "subcategories": [
+        { "id": "mechanical-design", "name": "Mechanical Design", "jobTitles": ["Mechanical Engineer", "Design Engineer", "CAD Engineer"], "keywords": ["mechanical design", "CAD", "SolidWorks"] },
+        { "id": "mechanical-production", "name": "Production and Maintenance", "jobTitles": ["Production Engineer", "Maintenance Engineer", "Manufacturing Engineer"], "keywords": ["production", "maintenance", "manufacturing"] },
+        { "id": "hvac", "name": "HVAC", "jobTitles": ["HVAC Engineer", "HVAC Design Engineer"], "keywords": ["heating", "ventilation", "air conditioning"] }
+      ]
+    },
+    {
+      "id": "civil-engineering",
+      "name": "Civil Engineering",
+      "description": "Infrastructure, structural design, site engineering, and construction planning.",
+      "keywords": ["civil", "structural", "site", "infrastructure", "quantity surveyor"],
+      "skills": ["AutoCAD", "Structural analysis", "Site safety", "Project estimation"],
+      "qualifications": ["Civil Engineering", "Structural Engineering", "Construction Management", "Relevant diploma"],
+      "subcategories": [
+        { "id": "civil-design", "name": "Civil and Structural Design", "jobTitles": ["Civil Engineer", "Structural Engineer"], "keywords": ["structural design", "AutoCAD", "infrastructure"] },
+        { "id": "site-engineering", "name": "Site Engineering", "jobTitles": ["Site Engineer", "Construction Engineer"], "keywords": ["site execution", "construction site"] },
+        { "id": "planning-surveying", "name": "Planning and Surveying", "jobTitles": ["Planning Engineer", "Quantity Surveyor"], "keywords": ["project planning", "quantity surveying", "estimation"] }
+      ]
+    },
+    {
+      "id": "healthcare",
+      "name": "Healthcare and Medical",
+      "description": "Clinical support, diagnostics, patient services, and healthcare operations.",
+      "keywords": ["healthcare", "medical", "hospital", "clinical", "patient care"],
+      "skills": ["Patient care", "Clinical documentation", "Healthcare communication", "Safety protocols"],
+      "qualifications": ["Relevant healthcare degree", "Recognized clinical qualification", "Healthcare diploma"],
+      "subcategories": [
+        { "id": "clinical-care", "name": "Clinical Care", "jobTitles": ["Healthcare Assistant", "Nurse", "Clinical Officer"], "keywords": ["patient care", "clinical", "nursing"] },
+        { "id": "medical-diagnostics", "name": "Medical Diagnostics", "jobTitles": ["Medical Laboratory Technician", "Lab Technician"], "keywords": ["diagnostics", "medical laboratory", "pathology"] },
+        { "id": "clinical-research", "name": "Clinical Research", "jobTitles": ["Clinical Research Associate", "Clinical Trial Coordinator"], "keywords": ["clinical research", "clinical trials"] },
+        { "id": "healthcare-admin", "name": "Healthcare Administration", "jobTitles": ["Hospital Administrator", "Medical Representative"], "keywords": ["hospital operations", "medical sales"] }
+      ]
+    },
+    {
+      "id": "pharmaceutical",
+      "name": "Pharmaceutical",
+      "description": "Drug development, pharmaceutical manufacturing, quality, and regulatory work.",
+      "keywords": ["pharma", "pharmaceutical", "drug", "formulation", "regulatory"],
+      "skills": ["GMP", "Quality assurance", "Regulatory documentation", "Laboratory practices"],
+      "qualifications": ["Pharmacy", "Pharmaceutical Sciences", "Chemistry", "Biotechnology"],
+      "subcategories": [
+        { "id": "pharmacy", "name": "Pharmacy", "jobTitles": ["Pharmacist", "Clinical Pharmacist"], "keywords": ["pharmacy", "dispensing", "medication"] },
+        { "id": "pharma-production", "name": "Pharmaceutical Production", "jobTitles": ["Pharmaceutical Production Officer", "Formulation Scientist"], "keywords": ["formulation", "GMP", "drug manufacturing"] },
+        { "id": "pharma-quality-regulatory", "name": "Quality and Regulatory", "jobTitles": ["Pharma QA Officer", "Regulatory Affairs Associate"], "keywords": ["pharma quality", "regulatory affairs", "compliance"] }
+      ]
+    },
+    {
+      "id": "biotechnology",
+      "name": "Biotechnology",
+      "description": "Biological research, bioprocessing, diagnostics, and life-sciences development.",
+      "keywords": ["biotechnology", "biotech", "life sciences", "molecular biology"],
+      "skills": ["Molecular biology", "Cell culture", "Laboratory methods", "Data analysis"],
+      "qualifications": ["Biotechnology", "Biochemistry", "Microbiology", "Life Sciences"],
+      "subcategories": [
+        { "id": "biotech-research", "name": "Biotechnology Research", "jobTitles": ["Biotechnologist", "Research Associate"], "keywords": ["biotech research", "molecular biology"] },
+        { "id": "bioprocess", "name": "Bioprocessing", "jobTitles": ["Bioprocess Engineer", "Bioprocess Associate"], "keywords": ["bioprocess", "fermentation", "scale-up"] },
+        { "id": "biotech-lab", "name": "Biotechnology Laboratory", "jobTitles": ["Biotechnology Lab Technician", "Molecular Biology Technician"], "keywords": ["cell culture", "laboratory", "PCR"] }
+      ]
+    },
+    {
+      "id": "finance-banking",
+      "name": "Finance and Banking",
+      "description": "Banking, financial analysis, investment, credit, and risk roles.",
+      "keywords": ["finance", "banking", "investment", "credit", "financial analyst"],
+      "skills": ["Financial analysis", "Excel", "Risk assessment", "Customer service"],
+      "qualifications": ["Finance", "Economics", "Business", "Banking qualification"],
+      "subcategories": [
+        { "id": "banking", "name": "Banking", "jobTitles": ["Banking Associate", "Probationary Officer", "Relationship Manager"], "keywords": ["banking", "bank officer", "branch"] },
+        { "id": "financial-analysis", "name": "Financial Analysis", "jobTitles": ["Financial Analyst", "Investment Analyst"], "keywords": ["financial modelling", "investment", "valuation"] },
+        { "id": "credit-risk", "name": "Credit and Risk", "jobTitles": ["Credit Analyst", "Risk Analyst"], "keywords": ["credit", "risk", "underwriting"] }
+      ]
+    },
+    {
+      "id": "accounting",
+      "name": "Accounting, Audit and Tax",
+      "description": "Accounting operations, audit, taxation, and financial reporting.",
+      "keywords": ["accounting", "accountant", "audit", "tax", "bookkeeping"],
+      "skills": ["Accounting standards", "Reconciliation", "Tax compliance", "Financial reporting"],
+      "qualifications": ["Accounting", "Commerce", "Finance", "Recognized professional certification"],
+      "subcategories": [
+        { "id": "accounting-roles", "name": "Accounting", "jobTitles": ["Accountant", "Accounts Executive"], "keywords": ["bookkeeping", "general ledger", "accounts"] },
+        { "id": "audit", "name": "Audit", "jobTitles": ["Audit Associate", "Internal Auditor"], "keywords": ["audit", "assurance", "internal controls"] },
+        { "id": "tax", "name": "Tax", "jobTitles": ["Tax Analyst", "Tax Associate"], "keywords": ["tax preparation", "GST", "tax compliance"] }
+      ]
+    },
+    {
+      "id": "business-management",
+      "name": "Business and Management",
+      "description": "Business analysis, consulting, program management, and organizational leadership.",
+      "keywords": ["business", "management", "consulting", "strategy", "MBA"],
+      "skills": ["Business analysis", "Stakeholder management", "Planning", "Presentation"],
+      "qualifications": ["Business Administration", "Management", "Economics", "Relevant experience"],
+      "subcategories": [
+        { "id": "business-analysis", "name": "Business Analysis", "jobTitles": ["Business Analyst", "Business Operations Analyst"], "keywords": ["requirements", "business process", "analysis"] },
+        { "id": "business-management-trainee", "name": "Management Trainee", "jobTitles": ["Management Trainee", "Executive Trainee"], "keywords": ["management trainee", "graduate management"] },
+        { "id": "consulting-strategy", "name": "Consulting and Strategy", "jobTitles": ["Management Consultant", "Strategy Analyst"], "keywords": ["consulting", "strategy", "transformation"] }
+      ]
+    },
+    {
+      "id": "marketing",
+      "name": "Marketing",
+      "description": "Digital, brand, content, product, and performance marketing.",
+      "keywords": ["marketing", "digital marketing", "brand", "SEO", "content"],
+      "skills": ["Campaign planning", "Analytics", "Copywriting", "Audience research"],
+      "qualifications": ["Marketing", "Communications", "Business", "Relevant portfolio or experience"],
+      "subcategories": [
+        { "id": "digital-marketing", "name": "Digital Marketing", "jobTitles": ["Digital Marketing Executive", "SEO Specialist"], "keywords": ["digital campaign", "SEO", "SEM"] },
+        { "id": "brand-marketing", "name": "Brand Marketing", "jobTitles": ["Brand Manager", "Marketing Associate"], "keywords": ["brand strategy", "campaign", "market research"] },
+        { "id": "content-marketing", "name": "Content Marketing", "jobTitles": ["Content Marketer", "Content Strategist"], "keywords": ["content strategy", "copywriting", "editorial"] }
+      ]
+    },
+    {
+      "id": "sales",
+      "name": "Sales and Business Development",
+      "description": "Account management, business development, inside sales, and field sales.",
+      "keywords": ["sales", "business development", "account executive", "revenue"],
+      "skills": ["Customer communication", "Negotiation", "CRM", "Pipeline management"],
+      "qualifications": ["Business", "Marketing", "Relevant sales experience"],
+      "subcategories": [
+        { "id": "sales-development", "name": "Sales Development", "jobTitles": ["Sales Development Representative", "Inside Sales Executive"], "keywords": ["lead generation", "inside sales", "SDR"] },
+        { "id": "business-development", "name": "Business Development", "jobTitles": ["Business Development Executive", "Business Development Manager"], "keywords": ["partnerships", "new business", "B2B"] },
+        { "id": "account-management", "name": "Account Management", "jobTitles": ["Account Manager", "Key Account Manager"], "keywords": ["account management", "client relationship"] }
+      ]
+    },
+    {
+      "id": "human-resources",
+      "name": "Human Resources",
+      "description": "Recruitment, people operations, learning, compensation, and employee relations.",
+      "keywords": ["human resources", "HR", "recruitment", "talent acquisition", "people"],
+      "skills": ["Recruiting", "Employee relations", "HRIS", "Communication"],
+      "qualifications": ["Human Resources", "Psychology", "Business", "Relevant experience"],
+      "subcategories": [
+        { "id": "talent-acquisition", "name": "Talent Acquisition", "jobTitles": ["Recruiter", "Talent Acquisition Specialist"], "keywords": ["recruitment", "sourcing", "hiring"] },
+        { "id": "people-operations", "name": "People Operations", "jobTitles": ["HR Executive", "People Operations Specialist"], "keywords": ["HR operations", "employee lifecycle"] },
+        { "id": "learning-development", "name": "Learning and Development", "jobTitles": ["Training Specialist", "Learning and Development Associate"], "keywords": ["training", "learning", "employee development"] }
+      ]
+    },
+    {
+      "id": "education",
+      "name": "Education and Training",
+      "description": "Teaching, academic support, curriculum, and professional training.",
+      "keywords": ["education", "teacher", "teaching", "trainer", "academic"],
+      "skills": ["Instruction", "Curriculum development", "Assessment", "Classroom management"],
+      "qualifications": ["Education", "Subject-specific degree", "Teaching certification where required"],
+      "subcategories": [
+        { "id": "teaching", "name": "Teaching", "jobTitles": ["Teacher", "Lecturer", "Assistant Professor"], "keywords": ["teaching", "faculty", "instructor"] },
+        { "id": "academic-support", "name": "Academic Support", "jobTitles": ["Academic Coordinator", "Student Advisor"], "keywords": ["academic services", "student support"] },
+        { "id": "corporate-training", "name": "Corporate Training", "jobTitles": ["Corporate Trainer", "Learning Facilitator"], "keywords": ["workplace training", "facilitation"] }
+      ]
+    },
+    {
+      "id": "research-development",
+      "name": "Research and Development",
+      "description": "Applied research, laboratory work, product development, and innovation.",
+      "keywords": ["research", "R&D", "research fellow", "scientist", "innovation"],
+      "skills": ["Research methods", "Technical writing", "Data interpretation", "Experiment design"],
+      "qualifications": ["Relevant subject degree", "Research experience", "Advanced degree for selected roles"],
+      "subcategories": [
+        { "id": "research-associate", "name": "Research Associates", "jobTitles": ["Research Associate", "Research Fellow"], "keywords": ["research fellow", "research project"] },
+        { "id": "laboratory-research", "name": "Laboratory Research", "jobTitles": ["Research Scientist", "Laboratory Researcher"], "keywords": ["laboratory", "experiments", "scientific research"] },
+        { "id": "product-development", "name": "Product Development", "jobTitles": ["R&D Engineer", "Product Development Engineer"], "keywords": ["prototype", "innovation", "product development"] }
+      ]
+    },
+    {
+      "id": "government-psu",
+      "name": "Government and PSU",
+      "description": "Public-sector and government recruitment published by official sources.",
+      "keywords": ["government job", "public sector", "PSU", "civil service", "recruitment"],
+      "skills": ["Role-specific technical skills", "Written examination", "Public administration"],
+      "qualifications": ["Eligibility varies by official recruitment notice"],
+      "subcategories": [
+        { "id": "government-engineering", "name": "Government Engineering", "jobTitles": ["Assistant Engineer", "Junior Engineer", "Graduate Engineer Trainee"], "keywords": ["government engineer", "PSU engineer", "JE", "AE"] },
+        { "id": "government-administration", "name": "Government Administration", "jobTitles": ["Administrative Officer", "Probationary Officer"], "keywords": ["public administration", "government officer", "PO"] },
+        { "id": "public-sector-trainee", "name": "Public-Sector Trainees", "jobTitles": ["Executive Trainee", "Management Trainee"], "keywords": ["PSU trainee", "government trainee"] }
+      ]
+    },
+    {
+      "id": "defence",
+      "name": "Defence and Public Safety",
+      "description": "Defence services, civil defence, emergency response, and public safety roles.",
+      "keywords": ["defence", "armed forces", "public safety", "emergency services"],
+      "skills": ["Role-specific fitness", "Safety procedures", "Discipline", "Technical specialization"],
+      "qualifications": ["Eligibility and medical standards vary by official recruitment notice"],
+      "subcategories": [
+        { "id": "defence-officer", "name": "Defence Officer", "jobTitles": ["Defence Officer", "Commissioned Officer"], "keywords": ["officer entry", "armed forces"] },
+        { "id": "defence-technical", "name": "Defence Technical", "jobTitles": ["Defence Engineer", "Technical Officer"], "keywords": ["defence engineering", "technical services"] },
+        { "id": "emergency-services", "name": "Emergency Services", "jobTitles": ["Fire Officer", "Emergency Response Officer"], "keywords": ["fire services", "emergency response"] }
+      ]
+    },
+    {
+      "id": "construction",
+      "name": "Construction",
+      "description": "Building projects, construction management, site operations, and trades.",
+      "keywords": ["construction", "building", "site", "contractor", "project execution"],
+      "skills": ["Site coordination", "Construction safety", "Scheduling", "Cost estimation"],
+      "qualifications": ["Civil Engineering", "Construction Management", "Trade qualification"],
+      "subcategories": [
+        { "id": "construction-management", "name": "Construction Management", "jobTitles": ["Construction Manager", "Project Engineer"], "keywords": ["project execution", "construction management"] },
+        { "id": "construction-site", "name": "Site Operations", "jobTitles": ["Site Supervisor", "Site Engineer"], "keywords": ["site supervision", "construction site"] },
+        { "id": "construction-trades", "name": "Construction Trades", "jobTitles": ["Electrician", "Plumber", "Carpenter"], "keywords": ["skilled trades", "construction worker"] }
+      ]
+    },
+    {
+      "id": "logistics-supply-chain",
+      "name": "Logistics and Supply Chain",
+      "description": "Procurement, warehousing, transport, planning, and supply-chain operations.",
+      "keywords": ["logistics", "supply chain", "warehouse", "procurement", "shipping"],
+      "skills": ["Inventory management", "Demand planning", "Vendor coordination", "Logistics software"],
+      "qualifications": ["Supply Chain Management", "Operations", "Business", "Relevant experience"],
+      "subcategories": [
+        { "id": "supply-chain-planning", "name": "Supply-Chain Planning", "jobTitles": ["Supply Chain Analyst", "Demand Planner"], "keywords": ["supply planning", "forecasting", "inventory"] },
+        { "id": "logistics-operations", "name": "Logistics Operations", "jobTitles": ["Logistics Coordinator", "Transport Manager"], "keywords": ["freight", "transport", "distribution"] },
+        { "id": "procurement", "name": "Procurement", "jobTitles": ["Procurement Specialist", "Buyer"], "keywords": ["purchasing", "sourcing", "vendor management"] }
+      ]
+    },
+    {
+      "id": "hospitality-tourism",
+      "name": "Hospitality and Tourism",
+      "description": "Hotels, travel services, food service, events, and guest experience.",
+      "keywords": ["hospitality", "tourism", "hotel", "travel", "guest services"],
+      "skills": ["Guest relations", "Service operations", "Communication", "Booking systems"],
+      "qualifications": ["Hospitality", "Tourism", "Culinary qualification", "Relevant experience"],
+      "subcategories": [
+        { "id": "hotel-operations", "name": "Hotel Operations", "jobTitles": ["Hotel Manager", "Front Office Associate"], "keywords": ["hotel", "front desk", "guest services"] },
+        { "id": "travel-services", "name": "Travel Services", "jobTitles": ["Travel Consultant", "Tour Coordinator"], "keywords": ["travel planning", "tourism", "travel agent"] },
+        { "id": "food-service", "name": "Food Service", "jobTitles": ["Chef", "Restaurant Supervisor"], "keywords": ["restaurant", "food service", "culinary"] }
+      ]
+    },
+    {
+      "id": "retail-ecommerce",
+      "name": "Retail and E-commerce",
+      "description": "Retail operations, online commerce, merchandising, and customer experience.",
+      "keywords": ["retail", "e-commerce", "ecommerce", "store", "merchandising"],
+      "skills": ["Customer service", "Inventory", "Merchandising", "Digital commerce"],
+      "qualifications": ["Retail", "Business", "Marketing", "Relevant experience"],
+      "subcategories": [
+        { "id": "retail-operations", "name": "Retail Operations", "jobTitles": ["Store Associate", "Retail Store Manager"], "keywords": ["store operations", "retail sales"] },
+        { "id": "ecommerce", "name": "E-commerce", "jobTitles": ["E-commerce Specialist", "Marketplace Executive"], "keywords": ["online marketplace", "digital commerce"] },
+        { "id": "merchandising", "name": "Merchandising", "jobTitles": ["Merchandiser", "Category Manager"], "keywords": ["visual merchandising", "category management"] }
+      ]
+    },
+    {
+      "id": "agriculture",
+      "name": "Agriculture",
+      "description": "Crop science, agribusiness, farm operations, and agricultural services.",
+      "keywords": ["agriculture", "agri", "farming", "crop", "agribusiness"],
+      "skills": ["Crop management", "Field research", "Farm operations", "Agricultural technology"],
+      "qualifications": ["Agriculture", "Agronomy", "Horticulture", "Relevant diploma"],
+      "subcategories": [
+        { "id": "agronomy", "name": "Agronomy", "jobTitles": ["Agronomist", "Agriculture Officer"], "keywords": ["crop science", "soil", "agronomy"] },
+        { "id": "farm-operations", "name": "Farm Operations", "jobTitles": ["Farm Manager", "Farm Operations Supervisor"], "keywords": ["farm management", "field operations"] },
+        { "id": "agribusiness", "name": "Agribusiness", "jobTitles": ["Agribusiness Associate", "Agriculture Sales Executive"], "keywords": ["agri sales", "farm services", "agribusiness"] }
+      ]
+    },
+    {
+      "id": "food-technology",
+      "name": "Food Technology",
+      "description": "Food science, processing, food safety, and product development.",
+      "keywords": ["food technology", "food science", "food processing", "food safety"],
+      "skills": ["Food safety", "Quality systems", "Product development", "Laboratory testing"],
+      "qualifications": ["Food Technology", "Food Science", "Microbiology", "Chemistry"],
+      "subcategories": [
+        { "id": "food-processing", "name": "Food Processing", "jobTitles": ["Food Technologist", "Food Process Engineer"], "keywords": ["food processing", "production", "food science"] },
+        { "id": "food-quality", "name": "Food Quality and Safety", "jobTitles": ["Food Safety Officer", "Food Quality Analyst"], "keywords": ["HACCP", "food quality", "food safety"] },
+        { "id": "food-product-development", "name": "Food Product Development", "jobTitles": ["Food Product Developer", "Product Development Scientist"], "keywords": ["product formulation", "food innovation"] }
+      ]
+    },
+    {
+      "id": "environmental-engineering",
+      "name": "Environmental Engineering",
+      "description": "Environmental compliance, water and waste systems, and sustainability.",
+      "keywords": ["environmental", "sustainability", "water treatment", "waste management"],
+      "skills": ["Environmental assessment", "Compliance", "Water and waste systems", "Reporting"],
+      "qualifications": ["Environmental Engineering", "Environmental Science", "Civil or Chemical Engineering"],
+      "subcategories": [
+        { "id": "environmental-engineering-roles", "name": "Environmental Engineering", "jobTitles": ["Environmental Engineer", "Environmental Consultant"], "keywords": ["environmental impact", "compliance"] },
+        { "id": "water-waste", "name": "Water and Waste", "jobTitles": ["Water Treatment Engineer", "Waste Management Engineer"], "keywords": ["water treatment", "wastewater", "solid waste"] },
+        { "id": "sustainability", "name": "Sustainability", "jobTitles": ["Sustainability Analyst", "ESG Associate"], "keywords": ["ESG", "sustainability reporting", "carbon"] }
+      ]
+    },
+    {
+      "id": "renewable-energy",
+      "name": "Renewable Energy",
+      "description": "Solar, wind, energy storage, grid integration, and clean-energy projects.",
+      "keywords": ["renewable energy", "solar", "wind", "clean energy", "energy storage"],
+      "skills": ["Energy systems", "Electrical design", "Project delivery", "Performance analysis"],
+      "qualifications": ["Renewable Energy", "Electrical Engineering", "Mechanical Engineering", "Energy Systems"],
+      "subcategories": [
+        { "id": "solar-energy", "name": "Solar Energy", "jobTitles": ["Solar Engineer", "Solar Project Engineer"], "keywords": ["solar PV", "photovoltaic", "solar installation"] },
+        { "id": "wind-energy", "name": "Wind Energy", "jobTitles": ["Wind Energy Engineer", "Wind Turbine Technician"], "keywords": ["wind turbine", "wind farm"] },
+        { "id": "energy-storage", "name": "Energy Storage and Grid", "jobTitles": ["Battery Engineer", "Grid Integration Engineer"], "keywords": ["battery storage", "grid", "energy storage"] }
+      ]
+    },
+    {
+      "id": "data-science-ai",
+      "name": "Data Science and AI",
+      "description": "Analytics, machine learning, artificial intelligence, and data platforms.",
+      "keywords": ["data science", "AI", "artificial intelligence", "machine learning", "analytics"],
+      "skills": ["Python", "Statistics", "Machine learning", "Data visualization"],
+      "qualifications": ["Data Science", "Computer Science", "Statistics", "Mathematics or equivalent experience"],
+      "subcategories": [
+        { "id": "data-analytics", "name": "Data Analytics", "jobTitles": ["Data Analyst", "Business Intelligence Analyst"], "keywords": ["SQL", "BI", "analytics", "dashboard"] },
+        { "id": "data-science", "name": "Data Science", "jobTitles": ["Data Scientist", "Applied Scientist"], "keywords": ["statistics", "modelling", "data science"] },
+        { "id": "artificial-intelligence", "name": "Artificial Intelligence", "jobTitles": ["AI Engineer", "Machine Learning Engineer"], "keywords": ["AI", "machine learning", "deep learning"] }
+      ]
+    },
+    {
+      "id": "cybersecurity",
+      "name": "Cybersecurity",
+      "description": "Security engineering, threat analysis, governance, and incident response.",
+      "keywords": ["cybersecurity", "security", "SOC", "penetration testing", "information security"],
+      "skills": ["Security operations", "Threat analysis", "Incident response", "Risk management"],
+      "qualifications": ["Cybersecurity", "Computer Science", "Information Technology", "Relevant certification or experience"],
+      "subcategories": [
+        { "id": "security-operations", "name": "Security Operations", "jobTitles": ["SOC Analyst", "Security Analyst"], "keywords": ["SOC", "SIEM", "incident response"] },
+        { "id": "security-engineering", "name": "Security Engineering", "jobTitles": ["Cybersecurity Engineer", "Application Security Engineer"], "keywords": ["security engineering", "AppSec", "cloud security"] },
+        { "id": "security-testing", "name": "Security Testing", "jobTitles": ["Penetration Tester", "Security Auditor"], "keywords": ["penetration testing", "vulnerability assessment"] }
+      ]
+    },
+    {
+      "id": "cloud-computing",
+      "name": "Cloud Computing",
+      "description": "Cloud architecture, platform engineering, operations, and migration.",
+      "keywords": ["cloud computing", "AWS", "Azure", "Google Cloud", "platform engineering"],
+      "skills": ["Cloud platforms", "Networking", "Infrastructure as code", "Observability"],
+      "qualifications": ["Computer Science", "Information Technology", "Cloud certification or equivalent experience"],
+      "subcategories": [
+        { "id": "cloud-engineering", "name": "Cloud Engineering", "jobTitles": ["Cloud Engineer", "Cloud Architect"], "keywords": ["AWS", "Azure", "GCP", "cloud infrastructure"] },
+        { "id": "platform-engineering", "name": "Platform Engineering", "jobTitles": ["Platform Engineer", "Site Reliability Engineer"], "keywords": ["Kubernetes", "platform", "SRE"] },
+        { "id": "cloud-migration", "name": "Cloud Migration", "jobTitles": ["Cloud Consultant", "Cloud Migration Engineer"], "keywords": ["cloud migration", "modernization"] }
+      ]
+    },
+    {
+      "id": "design-creative",
+      "name": "Design and Creative",
+      "description": "Product, visual, experience, motion, and creative production roles.",
+      "keywords": ["design", "creative", "UI", "UX", "visual design", "graphic"],
+      "skills": ["Visual communication", "Design tools", "Prototyping", "Portfolio development"],
+      "qualifications": ["Design", "Fine Arts", "Relevant portfolio or equivalent experience"],
+      "subcategories": [
+        { "id": "product-ux-design", "name": "Product and UX Design", "jobTitles": ["Product Designer", "UX Designer", "UI Designer"], "keywords": ["user experience", "product design", "prototyping"] },
+        { "id": "visual-graphic-design", "name": "Visual and Graphic Design", "jobTitles": ["Graphic Designer", "Visual Designer"], "keywords": ["branding", "visual design", "graphic design"] },
+        { "id": "motion-creative", "name": "Motion and Creative Production", "jobTitles": ["Motion Designer", "Creative Producer"], "keywords": ["motion graphics", "creative production"] }
+      ]
+    },
+    {
+      "id": "media-communications",
+      "name": "Media and Communications",
+      "description": "Journalism, public relations, communications, broadcasting, and content production.",
+      "keywords": ["media", "communications", "journalism", "public relations", "broadcast"],
+      "skills": ["Writing", "Editing", "Media relations", "Storytelling"],
+      "qualifications": ["Communications", "Journalism", "Media Studies", "Portfolio or relevant experience"],
+      "subcategories": [
+        { "id": "journalism", "name": "Journalism", "jobTitles": ["Journalist", "News Reporter", "Editor"], "keywords": ["news", "reporting", "editorial"] },
+        { "id": "public-relations", "name": "Public Relations", "jobTitles": ["Public Relations Executive", "Communications Specialist"], "keywords": ["PR", "media relations", "communications"] },
+        { "id": "media-production", "name": "Media Production", "jobTitles": ["Producer", "Video Editor", "Broadcast Assistant"], "keywords": ["broadcast", "video production", "media"] }
+      ]
+    },
+    {
+      "id": "legal",
+      "name": "Legal",
+      "description": "Legal practice, compliance, contracts, governance, and legal operations.",
+      "keywords": ["legal", "law", "lawyer", "compliance", "contracts"],
+      "skills": ["Legal research", "Drafting", "Regulatory analysis", "Negotiation"],
+      "qualifications": ["Law degree or locally required legal qualification", "Role-specific admission where applicable"],
+      "subcategories": [
+        { "id": "legal-practice", "name": "Legal Practice", "jobTitles": ["Legal Associate", "Advocate", "Legal Counsel"], "keywords": ["litigation", "legal advice", "law practice"] },
+        { "id": "compliance", "name": "Compliance", "jobTitles": ["Compliance Analyst", "Compliance Officer"], "keywords": ["regulatory compliance", "policy"] },
+        { "id": "contracts", "name": "Contracts and Legal Operations", "jobTitles": ["Contract Specialist", "Legal Operations Associate"], "keywords": ["contract management", "legal operations"] }
+      ]
+    },
+    {
+      "id": "customer-support",
+      "name": "Customer Support",
+      "description": "Customer care, technical support, service operations, and customer success.",
+      "keywords": ["customer support", "customer service", "customer success", "call center"],
+      "skills": ["Communication", "Issue resolution", "Customer relationship management", "Product knowledge"],
+      "qualifications": ["Role-specific education or equivalent customer-facing experience"],
+      "subcategories": [
+        { "id": "customer-care", "name": "Customer Care", "jobTitles": ["Customer Support Associate", "Customer Service Representative"], "keywords": ["customer care", "contact center", "service desk"] },
+        { "id": "technical-customer-support", "name": "Technical Customer Support", "jobTitles": ["Technical Support Specialist", "Product Support Engineer"], "keywords": ["technical support", "troubleshooting"] },
+        { "id": "customer-success", "name": "Customer Success", "jobTitles": ["Customer Success Associate", "Customer Success Manager"], "keywords": ["customer success", "retention", "onboarding"] }
+      ]
+    },
+    {
+      "id": "administration",
+      "name": "Administration",
+      "description": "Office administration, executive assistance, records, and business support.",
+      "keywords": ["administration", "administrative", "office assistant", "executive assistant"],
+      "skills": ["Organization", "Scheduling", "Documentation", "Office software"],
+      "qualifications": ["Business Administration", "Office Administration", "Relevant experience"],
+      "subcategories": [
+        { "id": "office-administration", "name": "Office Administration", "jobTitles": ["Administrative Assistant", "Office Administrator"], "keywords": ["office management", "administration"] },
+        { "id": "executive-assistance", "name": "Executive Assistance", "jobTitles": ["Executive Assistant", "Personal Assistant"], "keywords": ["executive support", "calendar management"] },
+        { "id": "records-coordination", "name": "Records and Coordination", "jobTitles": ["Records Coordinator", "Administrative Coordinator"], "keywords": ["records", "documentation", "coordination"] }
+      ]
+    },
+    {
+      "id": "operations",
+      "name": "Operations",
+      "description": "Business operations, process improvement, service delivery, and operational planning.",
+      "keywords": ["operations", "process improvement", "service delivery", "operations analyst"],
+      "skills": ["Process mapping", "Operational analysis", "Continuous improvement", "Coordination"],
+      "qualifications": ["Operations Management", "Business", "Engineering", "Relevant experience"],
+      "subcategories": [
+        { "id": "business-operations", "name": "Business Operations", "jobTitles": ["Operations Associate", "Operations Analyst"], "keywords": ["business operations", "process"] },
+        { "id": "service-operations", "name": "Service Operations", "jobTitles": ["Service Delivery Manager", "Operations Coordinator"], "keywords": ["service delivery", "workflow"] },
+        { "id": "process-improvement", "name": "Process Improvement", "jobTitles": ["Process Improvement Analyst", "Operational Excellence Engineer"], "keywords": ["continuous improvement", "Lean", "Six Sigma"] }
+      ]
+    },
+    {
+      "id": "quality-assurance",
+      "name": "Quality Assurance",
+      "description": "Software testing, product quality, manufacturing inspection, and quality systems.",
+      "keywords": ["quality assurance", "QA", "testing", "quality control", "inspection"],
+      "skills": ["Test planning", "Root-cause analysis", "Quality standards", "Documentation"],
+      "qualifications": ["Role-specific technical degree or diploma", "Relevant testing or quality experience"],
+      "subcategories": [
+        { "id": "software-testing", "name": "Software Testing", "jobTitles": ["QA Engineer", "Software Tester", "Test Automation Engineer"], "keywords": ["software testing", "automation testing", "quality engineering"] },
+        { "id": "manufacturing-quality", "name": "Manufacturing Quality", "jobTitles": ["Quality Control Engineer", "Quality Inspector"], "keywords": ["quality control", "inspection", "manufacturing quality"] },
+        { "id": "quality-systems", "name": "Quality Systems", "jobTitles": ["Quality Assurance Specialist", "Quality Systems Engineer"], "keywords": ["ISO", "quality management system", "compliance"] }
+      ]
+    },
+    {
+      "id": "apprenticeships-graduate",
+      "name": "Apprenticeships and Graduate Programs",
+      "description": "Structured entry routes for students, graduates, diploma holders, and career starters.",
+      "keywords": ["apprentice", "apprenticeship", "graduate trainee", "fresher", "trainee"],
+      "skills": ["Learning agility", "Role-specific fundamentals", "Communication", "Safety awareness"],
+      "qualifications": ["Eligibility varies by program, discipline, graduation year, and official notice"],
+      "subcategories": [
+        { "id": "apprenticeship", "name": "Apprenticeships", "jobTitles": ["Apprentice", "Graduate Apprentice", "Technician Apprentice"], "keywords": ["apprenticeship", "NATS", "NAPS"] },
+        { "id": "engineering-trainee", "name": "Engineering Trainee", "jobTitles": ["Graduate Engineer Trainee", "Engineering Trainee", "Diploma Trainee"], "keywords": ["GET", "engineering trainee", "diploma trainee"] },
+        { "id": "graduate-management-trainee", "name": "Management Trainee", "jobTitles": ["Management Trainee", "Executive Trainee"], "keywords": ["management trainee", "graduate program"] },
+        { "id": "junior-roles", "name": "Junior Professional Roles", "jobTitles": ["Junior Engineer", "Assistant Engineer", "Research Fellow"], "keywords": ["entry level", "junior", "early career"] }
+      ]
+    },
+    {
+      "id": "other-industries",
+      "name": "Other and Emerging Industries",
+      "description": "New and cross-disciplinary fields not yet represented by a dedicated industry.",
+      "keywords": ["emerging industry", "interdisciplinary", "new technology"],
+      "skills": ["Role-specific skills"],
+      "qualifications": ["As specified by the verified employer listing"],
+      "subcategories": [
+        { "id": "emerging-technology", "name": "Emerging Technology", "jobTitles": ["Technology Specialist", "Innovation Associate"], "keywords": ["emerging technology", "innovation"] },
+        { "id": "cross-industry", "name": "Cross-Industry Roles", "jobTitles": ["Project Coordinator", "Technical Consultant"], "keywords": ["cross-functional", "interdisciplinary"] }
+      ]
+    }
+  ]
+}
