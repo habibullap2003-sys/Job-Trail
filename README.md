@@ -88,6 +88,8 @@ Render's free service can sleep while idle and has an ephemeral filesystem, so p
 
 The GitHub Actions workflow in `.github/workflows/deploy-frontend.yml` builds and publishes the frontend to `https://habibullap2003-sys.github.io/Job-Trail/` when changes are pushed to `deploy/free-hosting`. This frontend-only test points to the existing Railway API, but that backend currently rejects the GitHub Pages origin; API-backed actions need a backend CORS configuration change, which this deployment does not make.
 
+Vercel also deploys the frontend from the repository root on the Hobby plan, with `deploy/free-hosting` as its production branch and `VITE_API_BASE_URL` set to the existing Railway API. `vercel.json` routes client-side URLs to the Vite entry page so direct links such as `/jobs` work. The Railway API currently rejects both the GitHub Pages and Vercel origins; API-backed actions need a backend CORS configuration change.
+
 Free-tier limits, sleep behavior, quotas, and provider plans can change and are not guaranteed to remain free indefinitely. Keep the existing Railway deployment until the Render API, TiDB migrations, R2 uploads, and Pages frontend have all been verified.
 
 ### Recruiter webhook
