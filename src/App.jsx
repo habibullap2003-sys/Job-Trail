@@ -15,6 +15,8 @@ import JobsPage from './pages/jobs/JobsPage'
 import ProfilePage from './pages/profile/ProfilePage'
 import './App.css'
 
+const routerBasename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
+
 function ProtectedRoute({ children }) {
   const { user, isLoading } = useAuth()
   if (isLoading) return <main className="route-loading">Loading your JobTrail workspace…</main>
@@ -58,7 +60,7 @@ function AppRoutes() {
 function App() {
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <BrowserRouter basename={routerBasename}>
         <AppRoutes />
       </BrowserRouter>
     </AuthProvider>
