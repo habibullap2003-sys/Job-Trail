@@ -6,13 +6,16 @@ const os = require('node:os')
 const path = require('node:path')
 const bcrypt = require('bcryptjs')
 const jwt = require('jsonwebtoken')
+const { DeleteObjectCommand, GetObjectCommand, PutObjectCommand, S3Client } = require('@aws-sdk/client-s3')
 const request = require('supertest')
 const db = require('../db')
+const profileFiles = require('../services/profileFiles')
+const { splitStatements } = require('../scripts/migrate')
 const { syncProviderJobs } = require('../services/jobCatalogSync')
 const { classifyJob } = require('../services/classifyJob')
 const { runJobAlertDelivery } = require('../services/jobAlertDelivery')
 
-process.env.JWT_SECRET ||= 'test-only-secret-that-is-never-used-outside-tests'
+process.env.JWT_SECRET = 'test-only-secret-that-is-never-used-outside-tests'
 process.env.ADZUNA_ENABLED = 'false'
 process.env.ARBEITNOW_ENABLED = 'false'
 process.env.ARBEITNOW_TERMS_CONFIRMED = 'false'
@@ -1203,4 +1206,56 @@ test('recruiter webhooks reject invalid signatures without writing jobs', async 
 
   assert.equal(response.status, 401)
   assert.equal(database.mock.callCount(), 0)
+})
+
+test('profile files use private R2 objects when remote storage is configured', async (t) => {
+  const keys = ['PROFILE_STORAGE', 'R2_ACCOUNT_ID', 'R2_ACCESS_KEY_ID', 'R2_SECRET_ACCESS_KEY', 'R2_BUCKET']
+  const previous = Object.fromEntries(keys.map((key) => [key, process.env[key]]))
+  process.env.PROFILE_STORAGE = 'r2'
+  process.env.R2_ACCOUNT_ID = 'test-account'
+  process.env.R2_ACCESS_KEY_ID = 'test-access-key'
+  process.env.R2_SECRET_ACCESS_KEY = 'test-secret-key'
+  process.env.R2_BUCKET = 'jobtrail-private'
+  t.after(() => {
+    for (const key of keys) {
+      if (previous[key] === undefined) delete process.env[key]
+      else process.env[key] = previous[key]
+    }
+  })
+
+  const commands = []
+  t.mock.method(S3Client.prototype, 'send', async (command) => {
+    commands.push(command)
+    if (command instanceof GetObjectCommand) {
+      return { Body: { transformToByteArray: async () => Buffer.from('private file') } }
+    }
+    return {}
+  })
+  const filename = '550e8400-e29b-41d4-a716-446655440000.pdf'
+  const file = { buffer: Buffer.from('%PDF-1.7'), mimetype: 'application/pdf' }
+
+  assert.equal(profileFiles.isRemoteStorageEnabled(), true)
+  await profileFiles.storeProfileFile('21', filename, file)
+  const contents = await profileFiles.readProfileFile('21', filename, '/unused')
+  await profileFiles.removeProfileFile('21', filename, '/unused')
+
+  assert.equal(contents.toString(), 'private file')
+  assert.equal(commands.length, 3)
+  assert.ok(commands[0] instanceof PutObjectCommand)
+  assert.equal(commands[0].input.Bucket, 'jobtrail-private')
+  assert.equal(commands[0].input.Key, 'profiles/21/550e8400-e29b-41d4-a716-446655440000.pdf')
+  assert.equal(commands[0].input.Body, file.buffer)
+  assert.ok(commands[1] instanceof GetObjectCommand)
+  assert.ok(commands[2] instanceof DeleteObjectCommand)
+})
+
+test('migration runner removes database selection and splits SQL statements', () => {
+  assert.deepEqual(
+    splitStatements('USE `jobtrail`;\n\nCREATE TABLE users (id INT);\nALTER TABLE users ADD COLUMN role INT;'),
+    ['CREATE TABLE users (id INT)', 'ALTER TABLE users ADD COLUMN role INT'],
+  )
+  assert.throws(
+    () => splitStatements('CREATE TABLE users (id INT);\nUSE other_database;'),
+    /unsupported database selection/,
+  )
 })

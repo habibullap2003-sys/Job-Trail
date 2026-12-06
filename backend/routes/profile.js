@@ -8,6 +8,7 @@ const rateLimit = require('express-rate-limit').rateLimit
 const { body, param } = require('express-validator')
 const db = require('../db')
 const { authenticate } = require('../middleware/authenticate')
+const profileFiles = require('../services/profileFiles')
 const validateRequest = require('../utils/validateRequest')
 const { EmailServiceError, escapeHtml, sendResendEmail } = require('../utils/email')
 
@@ -24,7 +25,6 @@ const fileExtensions = {
   'image/png': '.png',
   'image/webp': '.webp',
 }
-const storedFilenamePattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\.(?:pdf|jpg|png|webp)$/
 const emailChangeLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 5,
@@ -92,13 +92,14 @@ function getUserUploadDirectory(userId) {
 }
 
 function getStoredFilePath(userId, filename) {
-  if (typeof filename !== 'string' || !storedFilenamePattern.test(filename)) return null
+  if (!profileFiles.getObjectKey(userId, filename)) return null
   return path.join(getUserUploadDirectory(userId), filename)
 }
 
 function createUploader(allowedMimeTypes, fileSize) {
-  return multer({
-    storage: multer.diskStorage({
+  const storage = profileFiles.isRemoteStorageEnabled()
+    ? multer.memoryStorage()
+    : multer.diskStorage({
       destination(req, file, callback) {
         const directory = getUserUploadDirectory(req.user.id)
         fs.mkdir(directory, { recursive: true }).then(
@@ -109,7 +110,10 @@ function createUploader(allowedMimeTypes, fileSize) {
       filename(req, file, callback) {
         callback(null, `${crypto.randomUUID()}${fileExtensions[file.mimetype]}`)
       },
-    }),
+    })
+
+  return multer({
+    storage,
     limits: { fileSize, files: 1 },
     fileFilter(req, file, callback) {
       if (!allowedMimeTypes.has(file.mimetype)) {
@@ -169,10 +173,20 @@ function fileSignatureMatches(file) {
 }
 
 async function validateUploadedFile(file) {
-  const contents = await fs.readFile(file.path)
+  const contents = file.buffer || await fs.readFile(file.path)
   if (fileSignatureMatches({ ...file, buffer: contents })) return true
-  await removeLocalFile(file.path)
+  if (file.path) await removeLocalFile(file.path)
   return false
+}
+
+function getUploadedFilename(file) {
+  return file.filename || `${crypto.randomUUID()}${fileExtensions[file.mimetype]}`
+}
+
+async function removeStoredProfileFile(userId, filename) {
+  const filePath = getStoredFilePath(userId, filename)
+  if (!filePath) throw new Error('Stored profile filename is invalid')
+  await profileFiles.removeProfileFile(userId, filename, filePath)
 }
 
 function buildEmailChangeUrl(email) {
@@ -639,10 +653,13 @@ router.post(
   async (req, res, next) => {
     if (!req.file) return res.status(400).json({ error: 'Choose a profile photo to upload.' })
     let profileUpdated = false
+    let storedFilename
     try {
       const valid = await validateUploadedFile(req.file)
       if (!valid) return res.status(400).json({ error: 'The uploaded file is not a valid image.' })
 
+      storedFilename = getUploadedFilename(req.file)
+      await profileFiles.storeProfileFile(req.user.id, storedFilename, req.file)
       const [oldProfiles] = await db.execute(
         'SELECT photo_filename FROM user_profiles WHERE user_id = ? LIMIT 1',
         [req.user.id],
@@ -651,14 +668,13 @@ router.post(
         `INSERT INTO user_profiles (user_id, phone, education, experience, internships, photo_filename)
          VALUES (?, NULL, JSON_ARRAY(), JSON_ARRAY(), JSON_ARRAY(), ?)
          ON DUPLICATE KEY UPDATE photo_filename = VALUES(photo_filename)`,
-        [req.user.id, req.file.filename],
+        [req.user.id, storedFilename],
       )
       profileUpdated = true
       if (oldProfiles[0]?.photo_filename) {
-        const oldPhotoPath = getStoredFilePath(req.user.id, oldProfiles[0].photo_filename)
-        if (oldPhotoPath) {
+        if (getStoredFilePath(req.user.id, oldProfiles[0].photo_filename)) {
           try {
-            await removeLocalFile(oldPhotoPath)
+            await removeStoredProfileFile(req.user.id, oldProfiles[0].photo_filename)
           } catch (cleanupError) {
             console.error('Failed to clean up the previous profile photo:', cleanupError)
           }
@@ -668,7 +684,15 @@ router.post(
       }
       res.status(201).json({ data: { message: 'Profile photo updated.' } })
     } catch (error) {
-      if (!profileUpdated) await cleanupAfterError(req.file.path)
+      if (!profileUpdated && storedFilename) {
+        try {
+          await removeStoredProfileFile(req.user.id, storedFilename)
+        } catch (cleanupError) {
+          console.error('Failed to clean up a profile upload:', cleanupError)
+        }
+      } else if (!profileUpdated) {
+        await cleanupAfterError(req.file.path)
+      }
       const setupError = getProfileMigrationError(error)
       if (setupError) return res.status(503).json({ error: setupError })
       next(error)
@@ -682,12 +706,12 @@ router.get('/photo', async (req, res, next) => {
       'SELECT photo_filename FROM user_profiles WHERE user_id = ? LIMIT 1',
       [req.user.id],
     )
-    const filePath = getStoredFilePath(req.user.id, profiles[0]?.photo_filename)
-    if (!filePath) {
+    const filename = profiles[0]?.photo_filename
+    const filePath = getStoredFilePath(req.user.id, filename)
+    if (!filename || !filePath) {
       return res.status(404).json({ error: 'Profile photo not found' })
     }
-    const contents = await fs.readFile(filePath)
-    const filename = path.basename(filePath)
+    const contents = await profileFiles.readProfileFile(req.user.id, filename, filePath)
     const extension = path.extname(filename)
     const mimeType = Object.entries(fileExtensions).find(([, ext]) => ext === extension)?.[0]
     if (!mimeType || !photoMimeTypes.has(mimeType)) {
@@ -697,7 +721,9 @@ router.get('/photo', async (req, res, next) => {
     res.set('X-Content-Type-Options', 'nosniff')
     res.type(mimeType).send(contents)
   } catch (error) {
-    if (error.code === 'ENOENT') return res.status(404).json({ error: 'Profile photo not found' })
+    if (error.code === 'ENOENT' || error.name === 'NoSuchKey') {
+      return res.status(404).json({ error: 'Profile photo not found' })
+    }
     const setupError = getProfileMigrationError(error)
     if (setupError) return res.status(503).json({ error: setupError })
     next(error)
@@ -716,8 +742,9 @@ router.delete('/photo', async (req, res, next) => {
       'UPDATE user_profiles SET photo_filename = NULL WHERE user_id = ?',
       [req.user.id],
     )
-    const filePath = getStoredFilePath(req.user.id, filename)
-    if (filePath) await removeLocalFile(filePath)
+    if (getStoredFilePath(req.user.id, filename)) {
+      await removeStoredProfileFile(req.user.id, filename)
+    }
     else console.error('Skipped deleting a profile photo with an invalid stored filename')
     res.json({ data: { message: 'Profile photo removed.' } })
   } catch (error) {
@@ -733,10 +760,13 @@ router.post(
   handleUploadError,
   async (req, res, next) => {
     if (!req.file) return res.status(400).json({ error: 'Choose a certificate file to upload.' })
+    let storedFilename
     try {
       if (!await validateUploadedFile(req.file)) {
         return res.status(400).json({ error: 'The uploaded file does not match its file type.' })
       }
+      storedFilename = getUploadedFilename(req.file)
+      await profileFiles.storeProfileFile(req.user.id, storedFilename, req.file)
       const originalName = req.file.originalname.replaceAll('\\', '/')
       const displayName = [...path.basename(originalName)]
         .filter((character) => {
@@ -748,7 +778,7 @@ router.post(
       const [result] = await db.execute(
         `INSERT INTO profile_certificates (user_id, display_name, stored_filename, mime_type)
          VALUES (?, ?, ?, ?)`,
-        [req.user.id, displayName, req.file.filename, req.file.mimetype],
+        [req.user.id, displayName, storedFilename, req.file.mimetype],
       )
       res.status(201).json({
         data: {
@@ -760,7 +790,15 @@ router.post(
         },
       })
     } catch (error) {
-      await cleanupAfterError(req.file.path)
+      if (storedFilename) {
+        try {
+          await removeStoredProfileFile(req.user.id, storedFilename)
+        } catch (cleanupError) {
+          console.error('Failed to clean up a profile upload:', cleanupError)
+        }
+      } else {
+        await cleanupAfterError(req.file.path)
+      }
       const setupError = getProfileMigrationError(error)
       if (setupError) return res.status(503).json({ error: setupError })
       next(error)
@@ -786,12 +824,18 @@ router.get(
       if (!certificate || !filePath) {
         return res.status(404).json({ error: 'Certificate not found' })
       }
-      const contents = await fs.readFile(filePath)
+      const contents = await profileFiles.readProfileFile(
+        req.user.id,
+        certificate.stored_filename,
+        filePath,
+      )
       res.set('X-Content-Type-Options', 'nosniff')
       res.attachment(certificate.display_name)
       res.type(certificate.mime_type).send(contents)
     } catch (error) {
-      if (error.code === 'ENOENT') return res.status(404).json({ error: 'Certificate not found' })
+      if (error.code === 'ENOENT' || error.name === 'NoSuchKey') {
+        return res.status(404).json({ error: 'Certificate not found' })
+      }
       const setupError = getProfileMigrationError(error)
       if (setupError) return res.status(503).json({ error: setupError })
       next(error)
@@ -818,8 +862,9 @@ router.delete(
         'DELETE FROM profile_certificates WHERE id = ? AND user_id = ?',
         [req.params.id, req.user.id],
       )
-      const filePath = getStoredFilePath(req.user.id, certificate.stored_filename)
-      if (filePath) await removeLocalFile(filePath)
+      if (getStoredFilePath(req.user.id, certificate.stored_filename)) {
+        await removeStoredProfileFile(req.user.id, certificate.stored_filename)
+      }
       else console.error('Skipped deleting a certificate with an invalid stored filename')
       res.json({ data: { message: 'Certificate removed.' } })
     } catch (error) {
