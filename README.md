@@ -84,7 +84,9 @@ The public landing page is `/`; The signed-in dashboard is `/dashboard` and the 
 
 The `render.yaml` blueprint deploys the API as a Render Free Docker service. It runs the numbered migrations against the database configured by `DB_NAME` before starting the API; the migration runner tracks completed files and safely skips columns already created by an interrupted additive migration. Use a separate, empty TiDB Starter database for JobTrail, not an existing application database. Set the TiDB connection host, port, user, password, and database name in Render; keep TLS enabled.
 
-Render's free service can sleep while idle and has an ephemeral filesystem, so set up a private Cloudflare R2 bucket and its S3-compatible credentials before enabling profile uploads. The blueprint expects `PROFILE_STORAGE=r2` and the four `R2_*` variables. Set `CLIENT_ORIGIN` and `APP_BASE_URL` to the Cloudflare Pages site URL after publishing the frontend. The frontend build must use `VITE_API_BASE_URL=https://<render-service>.onrender.com/api`; build the root app with `npm run build` and publish `dist/` to Cloudflare Pages. Store credentials only in provider dashboards, never in the repository.
+Render's free service can sleep while idle and has an ephemeral filesystem, so persistent profile uploads need object storage. The Render blueprint expects `PROFILE_STORAGE=r2` and the four `R2_*` variables; R2 has not been activated because its checkout requires a payment method for over-limit usage.
+
+The GitHub Actions workflow in `.github/workflows/deploy-frontend.yml` builds and publishes the frontend to `https://habibullap2003-sys.github.io/Job-Trail/` when changes are pushed to `deploy/free-hosting`. This frontend-only test points to the existing Railway API, but that backend currently rejects the GitHub Pages origin; API-backed actions need a backend CORS configuration change, which this deployment does not make.
 
 Free-tier limits, sleep behavior, quotas, and provider plans can change and are not guaranteed to remain free indefinitely. Keep the existing Railway deployment until the Render API, TiDB migrations, R2 uploads, and Pages frontend have all been verified.
 
