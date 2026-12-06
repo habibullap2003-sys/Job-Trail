@@ -217,7 +217,7 @@ function JobsPage() {
           )}
           {message && <p className="jobs-success" role="status">{message}</p>}
           <p className="jobs-sync-note">
-            Feeds refresh on their own schedules. JobTrail cannot independently confirm every vacancy, so check the original posting before applying.
+            Feeds refresh on their own schedules. PathSprout cannot independently confirm every vacancy, so check the original posting before applying.
           </p>
 
           {isLoading ? (
@@ -260,7 +260,7 @@ function JobsPage() {
                         {job.verificationStatus === 'unverified' && (
                           <span
                             className="job-verification-status"
-                            title="JobTrail has not independently verified this listing. Check the original posting."
+                            title="PathSprout has not independently verified this listing. Check the original posting."
                           >
                             Unverified
                           </span>

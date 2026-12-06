@@ -29,7 +29,7 @@ function AuthLayout({ children }) {
         <Logo className="auth-mobile-brand" />
         {children}
         <footer className="auth-footer">
-          <span>© {new Date().getFullYear()} JobTrail</span>
+          <span>© {new Date().getFullYear()} PathSprout</span>
           <span><Link to="/privacy-policy">Privacy</Link><Link to="/terms">Terms</Link></span>
         </footer>
       </section>

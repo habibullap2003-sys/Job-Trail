@@ -20,7 +20,7 @@ function ProductShowcase() {
         <h2 id="product-title">Your entire job search. One workspace.</h2>
         <p>
           Get a clear view of your saved opportunities and application statuses in one easy-to-use tracker.
-          Apply through the original listing, then keep your progress up to date in JobTrail.
+          Apply through the original listing, then keep your progress up to date in PathSprout.
         </p>
         <ul>
           <li><span>✓</span> Search and filter your tracked applications</li>
@@ -32,9 +32,13 @@ function ProductShowcase() {
         </Link>
       </div>
 
-      <div className="product-preview" aria-label="Static JobTrail dashboard preview with illustrative sample content">
+      <div
+        className="product-preview"
+        role="img"
+        aria-label="Illustrative PathSprout dashboard layout with no sample job or user data"
+      >
         <div className="product-preview-sidebar">
-          <span className="product-preview-brand"><span className="product-preview-mark"><Briefcase size={14} /></span>JobTrail</span>
+          <span className="product-preview-brand"><span className="product-preview-mark"><Briefcase size={14} /></span>PathSprout</span>
           <span className="product-preview-nav product-preview-nav-active"><LayoutDashboard size={14} />Overview</span>
           <span className="product-preview-nav"><Search size={14} />Explore Jobs</span>
           <span className="product-preview-nav"><ClipboardList size={14} />My Applications</span>
@@ -47,32 +51,18 @@ function ProductShowcase() {
               <span className="product-preview-eyebrow">YOUR CAREER JOURNEY</span>
               <h3>Application overview</h3>
             </div>
-            <span className="product-preview-static-badge">STATIC PREVIEW</span>
+            <span className="product-preview-static-badge">PREVIEW</span>
           </div>
-          <div className="product-preview-stats">
-            <div><span>Applications</span><strong>—</strong></div>
-            <div><span>Applied</span><strong>—</strong></div>
-            <div><span>Interviews</span><strong>—</strong></div>
-            <div><span>Offers</span><strong>—</strong></div>
+          <div className="product-preview-empty">
+            <ClipboardList size={24} aria-hidden="true" />
+            <strong>Your applications, in one place</strong>
+            <span>Sign in to view your own saved jobs and application progress.</span>
           </div>
-          <div className="product-preview-list">
-            <div className="product-preview-list-heading"><strong>My applications</strong><span>Illustrative sample</span></div>
-            <div className="product-preview-sample-row">
-              <span className="product-preview-company-mark">S</span>
-              <span className="product-preview-role"><strong>Software Engineer</strong><small>Example employer · Sample role</small></span>
-              <span className="product-preview-status">Applied</span>
-            </div>
-            <div className="product-preview-sample-row">
-              <span className="product-preview-company-mark product-preview-company-blue">D</span>
-              <span className="product-preview-role"><strong>Product Designer</strong><small>Example employer · Sample role</small></span>
-              <span className="product-preview-status product-preview-status-saved">Saved</span>
-            </div>
-          </div>
-          <p className="product-preview-disclaimer">Sample content only; no real user data or live statistics are shown.</p>
+          <p className="product-preview-disclaimer">Illustrative layout; no sample jobs or account statistics.</p>
         </div>
       </div>
       <p className="product-feature-note">
-        Standalone saved-job views, interview reminders, and analytics are not available in the current app.
+        Saved listings and application statuses are managed in your tracker. Independent reminders and analytics are not currently available.
       </p>
     </section>
   )

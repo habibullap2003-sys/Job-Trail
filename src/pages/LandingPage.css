@@ -12,8 +12,8 @@
   gap: 18px;
   margin: 0 auto;
   padding: 19px 0 23px;
-  border-top: 1px solid #f0edf5;
-  border-bottom: 1px solid #f0edf5;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 .landing-benefits > div {
@@ -32,10 +32,10 @@
   border-radius: 12px;
 }
 
-.benefit-purple { background: #efedff; color: #5546d8; }
-.benefit-blue { background: #eaf2ff; color: #3478f6; }
-.benefit-coral { background: #fff0ec; color: var(--coral); }
-.benefit-green { background: #eaf7f1; color: #399c76; }
+.benefit-purple,
+.benefit-blue,
+.benefit-coral,
+.benefit-green { background: var(--accent-soft); color: var(--accent-strong); }
 
 .landing-benefits > div > span:last-child {
   display: grid;
@@ -91,9 +91,7 @@
   display: grid;
   justify-items: center;
   padding: 72px 24px 76px;
-  background:
-    radial-gradient(ellipse at 2% 110%, #ff795e35, transparent 34%),
-    linear-gradient(115deg, #5546d8 0%, #6352e8 48%, #3478f6 100%);
+  background: var(--accent-strong);
   color: #fff;
   text-align: center;
   scroll-margin-top: 80px;
@@ -112,7 +110,7 @@
 }
 
 .landing-about .landing-eyebrow {
-  color: #e0dcff;
+  color: #DDF4E5;
 }
 
 .landing-about h2 {
@@ -125,14 +123,14 @@
 
 .landing-about > p:not(.landing-eyebrow) {
   max-width: 640px;
-  color: #eeecff;
+  color: #EAF7EE;
   font-size: 12px;
   line-height: 1.75;
 }
 
 .landing-about-tagline {
   margin-top: 19px;
-  color: #e4dfff;
+  color: #DDF4E5;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.5px;

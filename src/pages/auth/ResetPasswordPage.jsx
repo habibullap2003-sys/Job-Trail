@@ -37,7 +37,7 @@ function ResetPasswordPage() {
       <section className="auth-card" aria-labelledby="reset-password-title">
         <p className="auth-eyebrow">ACCOUNT RECOVERY</p>
         <h1 id="reset-password-title">Set a new password</h1>
-        <p className="auth-description">Choose a new password for your JobTrail account.</p>
+        <p className="auth-description">Choose a new password for your PathSprout account.</p>
         {error && <p className="auth-error" role="alert">{error}</p>}
         {message ? (
           <>

@@ -33,7 +33,7 @@ textarea {
 }
 
 :focus-visible {
-  outline: 3px solid #9d8bff;
+  outline: 3px solid #78A98A;
   outline-offset: 3px;
 }
 

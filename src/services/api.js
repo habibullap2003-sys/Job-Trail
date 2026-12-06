@@ -15,7 +15,7 @@ async function request(path, options = {}) {
     })
   } catch {
     throw new Error(
-      `Cannot reach the JobTrail API at ${API_BASE}. Start the backend and check its configured CORS origin.`,
+      `Cannot reach the PathSprout API at ${API_BASE}. Start the backend and check its configured CORS origin.`,
     )
   }
 
@@ -37,7 +37,7 @@ async function requestFile(path) {
     response = await fetch(`${API_BASE}${path}`, { credentials: 'include' })
   } catch {
     throw new Error(
-      `Cannot reach the JobTrail API at ${API_BASE}. Start the backend and check its configured CORS origin.`,
+      `Cannot reach the PathSprout API at ${API_BASE}. Start the backend and check its configured CORS origin.`,
     )
   }
 

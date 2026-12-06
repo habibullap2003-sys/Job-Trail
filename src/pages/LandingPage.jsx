@@ -32,7 +32,7 @@ function LandingPage() {
       <Navbar />
       <main>
         <HeroSection />
-        <section className="landing-benefits" aria-label="JobTrail benefits">
+        <section className="landing-benefits" aria-label="PathSprout benefits">
           <div><span className="benefit-icon benefit-purple"><Search size={18} aria-hidden="true" /></span><span><strong>Relevant listings</strong><small>Search connected job feeds</small></span></div>
           <div><span className="benefit-icon benefit-blue"><BookmarkCheck size={18} aria-hidden="true" /></span><span><strong>Simple tracking</strong><small>Keep your progress organized</small></span></div>
           <div><span className="benefit-icon benefit-coral"><ExternalLink size={18} aria-hidden="true" /></span><span><strong>Source-first applying</strong><small>Apply on the original posting</small></span></div>
@@ -44,13 +44,13 @@ function LandingPage() {
         <FeatureShowcase />
         <section className="landing-about landing-reveal" id="about" aria-labelledby="about-title">
           <span className="landing-about-icon"><Briefcase size={21} aria-hidden="true" /></span>
-          <p className="landing-eyebrow">ABOUT JOBTRAIL</p>
+          <p className="landing-eyebrow">ABOUT PATHSPROUT</p>
           <h2 id="about-title">Your Career Journey Starts Here.</h2>
           <p>
-            JobTrail is a practical space to discover current openings and keep your application details organized.
+            PathSprout is a practical space to discover current openings and keep your application details organized.
             You choose where to apply, what to track, and when to take the next step.
           </p>
-          <span className="landing-about-tagline">Discover. Apply. Track. Grow.</span>
+          <span className="landing-about-tagline">Discover Opportunities. Grow Your Future.</span>
         </section>
         <CTASection />
       </main>

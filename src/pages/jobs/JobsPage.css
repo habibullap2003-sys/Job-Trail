@@ -61,8 +61,8 @@
 
 .jobs-tracker-link:hover,
 .jobs-secondary-button:hover:not(:disabled) {
-  border-color: #d3caf8;
-  background: #fbfaff;
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .jobs-panel {
@@ -70,14 +70,14 @@
   border: 1px solid var(--border);
   border-radius: 16px;
   background: #fff;
-  box-shadow: 0 5px 18px #29204407;
+  box-shadow: 0 5px 18px #172B2207;
 }
 
 .jobs-search {
   display: grid;
   max-width: 560px;
   gap: 7px;
-  color: #514d63;
+  color: var(--text-primary);
   font-size: 11px;
   font-weight: 700;
 }
@@ -96,7 +96,7 @@
 
 .jobs-search input:focus {
   border-color: var(--accent);
-  outline: 3px solid #5546d81b;
+  outline: 3px solid #2196532b;
 }
 
 .jobs-result-count {
@@ -128,15 +128,15 @@
 
 .job-listing-card {
   padding: 17px;
-  border: 1px solid #efedf4;
+  border: 1px solid var(--border);
   border-radius: 13px;
   background: #fff;
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .job-listing-card:hover {
-  border-color: #d7d0f0;
-  box-shadow: 0 6px 18px #29204408;
+  border-color: var(--accent);
+  box-shadow: 0 6px 18px #172B2208;
 }
 
 .job-listing-top {
@@ -209,7 +209,7 @@
 .job-metadata span {
   padding: 5px 8px;
   border-radius: 7px;
-  background: #f7f6fa;
+  background: var(--surface-muted);
 }
 
 .job-tags {
@@ -223,15 +223,15 @@
 .job-tags li {
   padding: 4px 7px;
   border-radius: 6px;
-  background: #f1eff7;
-  color: #5c586c;
+  background: var(--surface-muted);
+  color: var(--text-secondary);
   font-size: 9px;
 }
 
 .job-description {
   margin-top: 15px;
   padding-top: 14px;
-  border-top: 1px solid #efedf4;
+  border-top: 1px solid var(--border);
 }
 
 .job-description h3 {

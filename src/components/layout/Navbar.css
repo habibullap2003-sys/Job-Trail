@@ -2,7 +2,7 @@
   position: sticky;
   top: 0;
   z-index: 20;
-  border-bottom: 1px solid #eeeaf6;
+  border-bottom: 1px solid var(--border);
   background: #ffffffed;
   backdrop-filter: blur(16px);
 }
@@ -57,7 +57,7 @@
   left: 0;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--accent), var(--electric-blue));
+  background: var(--accent);
   content: "";
 }
 
@@ -88,7 +88,7 @@
   padding: 0 19px;
   border-radius: 12px;
   background: var(--accent);
-  box-shadow: 0 7px 16px #5546d82b;
+  box-shadow: 0 7px 16px #176B4524;
   color: #fff;
   transition: background-color 160ms ease, transform 160ms ease;
 }
@@ -129,8 +129,8 @@
   place-items: center;
   border: 2px solid #fff;
   border-radius: 50%;
-  background: linear-gradient(145deg, #8266f1, #5a42d4);
-  box-shadow: 0 0 0 1px #e5defd;
+  background: var(--accent-strong);
+  box-shadow: 0 0 0 1px var(--border);
   color: #fff;
   font-family: var(--font-heading);
   font-size: 13px;
@@ -138,7 +138,7 @@
 }
 
 .avatar-trigger:focus-visible {
-  outline: 3px solid #9d8bff;
+  outline: 3px solid #78A98A;
   outline-offset: 3px;
 }
 
@@ -152,7 +152,7 @@
   border: 1px solid var(--border);
   border-radius: 16px;
   background: var(--surface);
-  box-shadow: 0 18px 48px #2820441c;
+  box-shadow: 0 18px 48px #172B221c;
 }
 
 .account-menu-profile {

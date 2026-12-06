@@ -1,5 +1,5 @@
 .landing-how {
-  background: linear-gradient(180deg, #f8f7ff, #fff);
+  background: var(--page-background);
 }
 
 .landing-steps {
@@ -14,10 +14,10 @@
   position: relative;
   min-height: 210px;
   padding: 19px;
-  border: 1px solid #ebe8f3;
+  border: 1px solid var(--border);
   border-radius: 15px;
   background: #fff;
-  box-shadow: 0 6px 20px #30234f08;
+  box-shadow: 0 6px 20px #172B2208;
 }
 
 .landing-step-top {
@@ -32,13 +32,13 @@
   height: 39px;
   place-items: center;
   border-radius: 12px;
-  background: #efedff;
+  background: var(--accent-soft);
   color: var(--accent);
 }
 
-.landing-step:nth-child(2) .landing-step-icon { background: #eaf2ff; color: var(--electric-blue); }
-.landing-step:nth-child(3) .landing-step-icon { background: #fff0ec; color: var(--coral); }
-.landing-step:nth-child(4) .landing-step-icon { background: #f3edff; color: var(--lavender); }
+.landing-step:nth-child(2) .landing-step-icon,
+.landing-step:nth-child(3) .landing-step-icon,
+.landing-step:nth-child(4) .landing-step-icon { background: var(--accent-soft); color: var(--accent-strong); }
 
 .landing-step-number {
   color: #b6b2c2;
@@ -67,7 +67,7 @@
   top: 41px;
   right: -22px;
   z-index: 2;
-  color: #a18ee8;
+  color: var(--accent);
 }
 
 .landing-steps-note {

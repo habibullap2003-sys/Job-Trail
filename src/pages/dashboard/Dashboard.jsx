@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import {
+  Bookmark,
   Briefcase,
   Bell,
   CircleX,
@@ -10,6 +11,7 @@ import {
   Trophy,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { useAuth } from '../../hooks/useAuth'
 import { api } from '../../services/api'
 import Navbar from '../../components/layout/Navbar'
 import SiteFooter from '../../components/layout/SiteFooter'
@@ -39,7 +41,15 @@ const emptyForm = {
   applicationUrl: '',
 }
 
+function formatActivityDate(value) {
+  const date = new Date(value)
+  return Number.isNaN(date.getTime())
+    ? ''
+    : new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' }).format(date)
+}
+
 function Dashboard() {
+  const { user } = useAuth()
   const [jobs, setJobs] = useState([])
   const [allJobs, setAllJobs] = useState([])
   const [form, setForm] = useState(emptyForm)
@@ -154,6 +164,11 @@ function Dashboard() {
   const shortlistedCount = allJobs.filter((job) => job.status === 'Shortlisted').length
   const appliedCount = allJobs.filter((job) => job.status === 'Applied').length
   const rejectedCount = allJobs.filter((job) => job.status === 'Rejected').length
+  const savedCount = allJobs.filter((job) => job.status === 'Saved').length
+  const recentActivities = [...allJobs]
+    .sort((first, second) => String(second.updated_at || second.created_at || '')
+      .localeCompare(String(first.updated_at || first.created_at || '')))
+    .slice(0, 5)
 
   function updateForm(event) {
     setForm((currentForm) => ({ ...currentForm, [event.target.name]: event.target.value }))
@@ -201,20 +216,51 @@ function Dashboard() {
           <div className="dashboard-heading">
             <div>
               <p className="eyebrow">YOUR CAREER JOURNEY</p>
-              <h1>Dashboard</h1>
+              <h1>Welcome back{user?.name ? `, ${user.name}` : ''}</h1>
               <p>Keep every opportunity moving forward.</p>
             </div>
             <Link className="dashboard-explore-link" to="/jobs">Explore jobs</Link>
           </div>
 
           <div className="stats-container">
-            <StatsCard title="Applications" count={allJobs.length} icon={ClipboardList} tone="violet" />
-            <StatsCard title="Applied" count={appliedCount} icon={Send} tone="blue" />
-            <StatsCard title="Shortlisted" count={shortlistedCount} icon={Star} tone="amber" />
-            <StatsCard title="Interviews" count={interviewCount} icon={MessageCircle} tone="teal" />
-            <StatsCard title="Offers" count={offerCount} icon={Trophy} tone="green" />
-            <StatsCard title="Rejected" count={rejectedCount} icon={CircleX} tone="rose" />
+            <StatsCard title="Applications" count={isLoading || error ? '—' : allJobs.length} icon={ClipboardList} tone="violet" />
+            <StatsCard title="Saved" count={isLoading || error ? '—' : savedCount} icon={Bookmark} tone="green" />
+            <StatsCard title="Applied" count={isLoading || error ? '—' : appliedCount} icon={Send} tone="blue" />
+            <StatsCard title="Shortlisted" count={isLoading || error ? '—' : shortlistedCount} icon={Star} tone="amber" />
+            <StatsCard title="Interviews" count={isLoading || error ? '—' : interviewCount} icon={MessageCircle} tone="teal" />
+            <StatsCard title="Offers" count={isLoading || error ? '—' : offerCount} icon={Trophy} tone="green" />
+            <StatsCard title="Rejected" count={isLoading || error ? '—' : rejectedCount} icon={CircleX} tone="rose" />
           </div>
+
+          {!isLoading && !error && (
+            <section className="recent-activity" aria-labelledby="recent-activity-title">
+              <div className="section-heading">
+                <div>
+                  <h2 id="recent-activity-title">Recent application activity</h2>
+                  <p>Your most recently updated tracker entries.</p>
+                </div>
+                <Link to="/dashboard#applications">View all</Link>
+              </div>
+              {recentActivities.length === 0 ? (
+                <p className="empty-state">Your application activity will appear here when you save or track a job.</p>
+              ) : (
+                <ul className="recent-activity-list">
+                  {recentActivities.map((job) => {
+                    const updatedAt = formatActivityDate(job.updated_at || job.created_at)
+                    return (
+                      <li className="recent-activity-item" key={job.id}>
+                        <div>
+                          <strong>{job.role}</strong>
+                          <span>{job.company}{updatedAt ? ` · Updated ${updatedAt}` : ''}</span>
+                        </div>
+                        <span className="status-badge" data-status={job.status.toLowerCase()}>{job.status}</span>
+                      </li>
+                    )
+                  })}
+                </ul>
+              )}
+            </section>
+          )}
 
           {editingId && (
             <section className="application-panel" id="edit-application">

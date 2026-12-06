@@ -1,5 +1,5 @@
 .landing-features {
-  background: #faf9ff;
+  background: var(--page-background);
 }
 
 .landing-feature-grid {
@@ -13,7 +13,7 @@
 .landing-feature {
   min-height: 176px;
   padding: 21px;
-  border: 1px solid #ebe8f3;
+  border: 1px solid var(--border);
   border-radius: 15px;
   background: #fff;
   transition: box-shadow 160ms ease, transform 160ms ease;
@@ -21,7 +21,7 @@
 
 .landing-feature:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px #30234f10;
+  box-shadow: 0 10px 25px #172B2210;
 }
 
 .landing-feature-icon {
@@ -30,14 +30,14 @@
   height: 39px;
   place-items: center;
   border-radius: 12px;
-  background: #efedff;
+  background: var(--accent-soft);
   color: var(--accent);
 }
 
-.landing-feature:nth-child(2) .landing-feature-icon { background: #eaf2ff; color: var(--electric-blue); }
-.landing-feature:nth-child(3) .landing-feature-icon { background: #fff0ec; color: var(--coral); }
-.landing-feature:nth-child(4) .landing-feature-icon { background: #f3edff; color: var(--lavender); }
-.landing-feature:nth-child(5) .landing-feature-icon { background: #e9f8f6; color: #31978d; }
+.landing-feature:nth-child(2) .landing-feature-icon,
+.landing-feature:nth-child(3) .landing-feature-icon,
+.landing-feature:nth-child(4) .landing-feature-icon,
+.landing-feature:nth-child(5) .landing-feature-icon { background: var(--accent-soft); color: var(--accent-strong); }
 
 .landing-feature h3 {
   margin: 15px 0 7px;

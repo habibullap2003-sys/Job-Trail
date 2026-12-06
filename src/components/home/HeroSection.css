@@ -29,8 +29,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--coral);
-  box-shadow: 0 0 0 4px #ff795e21;
+  background: var(--accent-emerald);
+  box-shadow: 0 0 0 4px #21965321;
 }
 
 .hero-copy h1 {
@@ -42,12 +42,8 @@
   line-height: 1.12;
 }
 
-.hero-highlight-purple {
-  color: var(--accent);
-}
-
-.hero-highlight-blue {
-  color: var(--electric-blue);
+.hero-highlight {
+  color: var(--accent-strong);
 }
 
 .hero-description {
@@ -84,30 +80,30 @@
 }
 
 .hero-button-primary {
-  background: linear-gradient(110deg, var(--accent), #6556e6);
-  box-shadow: 0 8px 18px #5546d832;
+  background: var(--accent);
+  box-shadow: 0 8px 18px #176B4525;
   color: #fff;
 }
 
 .hero-button-primary:hover {
-  background: linear-gradient(110deg, #4537c4, #5546d8);
-  box-shadow: 0 11px 22px #5546d83d;
+  background: var(--accent-strong);
+  box-shadow: 0 11px 22px #176B4530;
 }
 
 .hero-button-secondary {
-  border-color: #e6e3ef;
+  border-color: var(--border);
   background: #fff;
   color: var(--text-primary);
 }
 
 .hero-button-secondary:hover {
-  border-color: #c9c1f3;
-  background: #fbfaff;
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .hero-supporting {
   margin-top: 17px;
-  color: #87869a;
+  color: var(--text-tertiary);
   font-size: 10px;
   font-weight: 600;
 }
@@ -124,7 +120,7 @@
   z-index: -2;
   inset: 9% 4% 5%;
   border-radius: 45% 55% 52% 48%;
-  background: linear-gradient(145deg, #efedff 2%, #edf4ff 58%, #fff1ed 100%);
+  background: var(--accent-soft);
   content: "";
   transform: rotate(-4deg);
 }
@@ -132,7 +128,7 @@
 .hero-art-orbit {
   position: absolute;
   z-index: -1;
-  border: 1px solid #5546d829;
+  border: 1px solid #176B4529;
   border-radius: 50%;
   pointer-events: none;
 }
@@ -144,13 +140,13 @@
 
 .hero-art-orbit-two {
   inset: 12% 1% 11%;
-  border-color: #3478f623;
+  border-color: #21965323;
   transform: rotate(-18deg);
 }
 
 .hero-art-spark {
   position: absolute;
-  color: var(--coral);
+  color: var(--accent);
   font-size: 23px;
 }
 
@@ -162,7 +158,7 @@
 .hero-art-spark-two {
   right: 12%;
   bottom: 25%;
-  color: var(--electric-blue);
+  color: var(--accent-strong);
   font-size: 18px;
 }
 
@@ -185,10 +181,10 @@
 .hero-reminder-card {
   position: absolute;
   z-index: 2;
-  border: 1px solid #e8e5f1;
+  border: 1px solid var(--border);
   border-radius: 13px;
   background: #fff;
-  box-shadow: 0 14px 36px #30234f17;
+  box-shadow: var(--shadow-soft);
 }
 
 .hero-search-card {
@@ -214,7 +210,7 @@
   flex: 0 0 32px;
   place-items: center;
   border-radius: 10px;
-  background: #efedff;
+  background: var(--accent-soft);
   color: var(--accent);
 }
 
@@ -251,7 +247,7 @@
 }
 
 .hero-search-card:hover .hero-search-arrow {
-  background: var(--electric-blue);
+  background: var(--accent-strong);
 }
 
 .hero-job-card {
@@ -271,12 +267,12 @@
 }
 
 .hero-job-mark {
-  background: #eaf2ff;
-  color: var(--electric-blue);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
 }
 
 .hero-sample-label {
-  color: #a4a0b0;
+  color: var(--text-tertiary);
   font-size: 7px;
   font-weight: 800;
   letter-spacing: 0.6px;
@@ -305,7 +301,7 @@
 }
 
 .hero-job-tag:hover {
-  color: var(--electric-blue);
+  color: var(--accent-strong);
 }
 
 .hero-status-card {
@@ -319,13 +315,13 @@
 }
 
 .hero-status-check {
-  background: #e8f7ef;
-  color: #299969;
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .hero-status-card small b {
   margin: 0 3px;
-  color: #46a47e;
+  color: var(--accent);
 }
 
 .hero-reminder-card {
@@ -339,15 +335,15 @@
 }
 
 .hero-reminder-icon {
-  background: #fff1ec;
-  color: var(--coral);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
 }
 
 .hero-preview-note {
   position: absolute;
   right: 4%;
   bottom: 0;
-  color: #9390a1;
+  color: var(--text-tertiary);
   font-size: 7px;
   text-align: right;
 }

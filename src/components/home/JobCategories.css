@@ -17,9 +17,9 @@
   align-items: center;
   gap: 11px;
   padding: 14px;
-  border: 1px solid #eceaf3;
+  border: 1px solid var(--border);
   border-radius: 15px;
-  background: linear-gradient(140deg, #fff, #fbfaff);
+  background: var(--surface);
   color: var(--text-primary);
   text-decoration: none;
   transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
@@ -27,8 +27,8 @@
 
 .landing-category:hover {
   transform: translateY(-3px);
-  border-color: #d3caf8;
-  box-shadow: 0 12px 28px #30234f12;
+  border-color: var(--accent);
+  box-shadow: 0 12px 28px #172B2212;
 }
 
 .landing-category-icon {
@@ -39,12 +39,12 @@
   border-radius: 13px;
 }
 
-.landing-category-purple .landing-category-icon { background: #efedff; color: #5546d8; }
-.landing-category-blue .landing-category-icon { background: #eaf2ff; color: #3478f6; }
-.landing-category-coral .landing-category-icon { background: #fff0ec; color: var(--coral); }
-.landing-category-lavender .landing-category-icon { background: #f3edff; color: var(--lavender); }
-.landing-category-teal .landing-category-icon { background: #e9f8f6; color: #31978d; }
-.landing-category-amber .landing-category-icon { background: #fff5e8; color: #bb842c; }
+.landing-category-purple .landing-category-icon,
+.landing-category-blue .landing-category-icon,
+.landing-category-coral .landing-category-icon,
+.landing-category-lavender .landing-category-icon,
+.landing-category-teal .landing-category-icon,
+.landing-category-amber .landing-category-icon { background: var(--accent-soft); color: var(--accent-strong); }
 
 .landing-category-copy {
   display: grid;
@@ -65,7 +65,7 @@
 }
 
 .landing-category-arrow {
-  color: #9995a8;
+  color: var(--text-tertiary);
   transition: transform 160ms ease, color 160ms ease;
 }
 

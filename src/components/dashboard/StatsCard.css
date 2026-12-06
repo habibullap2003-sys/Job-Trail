@@ -5,7 +5,7 @@
   border: 1px solid var(--border);
   border-radius: 15px;
   background: var(--surface);
-  box-shadow: 0 4px 15px #29204407;
+  box-shadow: 0 4px 15px #172B2207;
 }
 
 .stats-card-top {
@@ -48,9 +48,9 @@
   font-size: 9px;
 }
 
-.stats-card-violet .stats-card-icon { background: #f0edff; color: var(--accent); }
-.stats-card-blue .stats-card-icon { background: #edf4ff; color: #4b83dd; }
-.stats-card-amber .stats-card-icon { background: #fff5e8; color: #c98d36; }
-.stats-card-teal .stats-card-icon { background: #e9f8f6; color: #36978e; }
-.stats-card-green .stats-card-icon { background: #eaf7f1; color: #399c76; }
+.stats-card-violet .stats-card-icon,
+.stats-card-blue .stats-card-icon,
+.stats-card-amber .stats-card-icon,
+.stats-card-teal .stats-card-icon,
+.stats-card-green .stats-card-icon { background: var(--accent-soft); color: var(--accent-strong); }
 .stats-card-rose .stats-card-icon { background: #fff0f2; color: #c05a71; }

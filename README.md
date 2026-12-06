@@ -1,6 +1,8 @@
-# JobTrail
+# PathSprout
 
-JobTrail is a React/Vite job application tracker with an Express API and MySQL persistence. The frontend is at the workspace root and the backend is in `backend/`.
+**Discover Opportunities. Grow Your Future.**
+
+PathSprout is a React/Vite job application tracker with an Express API and MySQL persistence. The frontend is at the workspace root and the backend is in `backend/`.
 
 ## Current functionality
 
@@ -17,7 +19,7 @@ JobTrail is a React/Vite job application tracker with an Express API and MySQL p
 - Remote job discovery through Remotive, with direct source links and saved jobs in the application tracker.
 - A shared, versioned job taxonomy covering 42 industries, their subcategories, example roles, search terms, common skills, and qualification families.
 - Public landing page with links to explore jobs and create an account.
-- Responsive dashboard with status counts, validation errors, and empty/loading states.
+- Responsive dashboard with authenticated application statistics, saved-job counts, recent activity, validation errors, and empty/loading states.
 
 Interviews, resume uploads, notifications, and analytics endpoints are not implemented yet.
 
@@ -74,21 +76,31 @@ The API uses port `5001` by default because macOS may reserve `5000`. In develop
 
 The root `Dockerfile` builds the Vite frontend and serves it with Nginx. `backend/Dockerfile` builds the API from the repository root so it can include the shared taxonomy. Deploy the repository root as the build context for both services, using `backend/Dockerfile` for the backend service. Keep `.env` files and `backend/uploads` out of deployment bundles; profile uploads belong on a persistent volume mounted at `/app/uploads/profile`.
 
-Configure the backend with MySQL service reference variables for `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME`. For a managed MySQL instance reachable only over Railway's private network, set `DB_SSL=false`; leave TLS enabled for other connections unless the database provider documents a different requirement. Set `CLIENT_ORIGIN` and `APP_BASE_URL` to the frontend's HTTPS origin, and set `JWT_SECRET` and `JOB_WEBHOOK_SECRET` to private random values. Configure the frontend's build variable `VITE_API_BASE_URL` as the backend's HTTPS origin followed by `/api`. Run the numbered SQL migrations in order against the database selected by `DB_NAME` before using authenticated or persistent API routes.
+Configure the backend with MySQL service reference variables for `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME`. For a managed MySQL instance reachable only over Railway's private network, set `DB_SSL=false`; leave TLS enabled for other connections unless the database provider documents a different requirement. Set `CLIENT_ORIGIN` to the exact frontend origin (scheme and host, with no path) and `APP_BASE_URL` to the frontend base URL (including a project path and trailing slash when applicable), and set `JWT_SECRET` and `JOB_WEBHOOK_SECRET` to private random values. Configure the frontend's build variable `VITE_API_BASE_URL` as the backend's HTTPS origin followed by `/api`. Run the numbered SQL migrations in order against the database selected by `DB_NAME` before using authenticated or persistent API routes.
 
-The public `/jobs` page combines recruiter listings with remote listings from Remotive's public API. Adzuna and Arbeitnow adapters are optional and disabled by default; Adzuna requires credentials and Arbeitnow requires explicit terms confirmation. Provider listings are saved to `job_catalog` and refreshed every six hours under a database advisory lock; apply migration 006 before starting the API to enable this catalog. Clear taxonomy matches are classified using the shared catalog; ambiguous listings remain uncategorized. The search API supports `industryId`, `subcategoryId`, `employmentType`, `limit`, and `offset`, and the Jobs page provides paginated results. Signed-in users can create daily or weekly email digests from `/alerts`; delivery requires Resend configuration and migration 007. Admins can verify, expire, close, and reopen catalog listings at `/admin/jobs`; admin authorization is checked against the database on every request. To grant admin access, first register the account, then run `UPDATE users SET role = 'admin' WHERE email = 'your-account@example.com';` in MySQL and sign in again. Recruiter listings remain in `job_listings` and recruiter changes are delivered by a signed webhook, appearing on open Jobs pages within about one minute. Remotive responses are cached for six hours to respect its public API guidance; each listing links to its original source. Provider listings are not independently checked against employer pages and must not be presented as verified open vacancies. Browsing and applying do not require a JobTrail account; signing in is only needed to save a listing and track its application.
+The public `/jobs` page combines recruiter listings with remote listings from Remotive's public API. Adzuna and Arbeitnow adapters are optional and disabled by default; Adzuna requires credentials and Arbeitnow requires explicit terms confirmation. Provider listings are saved to `job_catalog` and refreshed every six hours under a database advisory lock; apply migration 006 before starting the API to enable this catalog. Clear taxonomy matches are classified using the shared catalog; ambiguous listings remain uncategorized. The search API supports `industryId`, `subcategoryId`, `employmentType`, `limit`, and `offset`, and the Jobs page provides paginated results. Signed-in users can create daily or weekly email digests from `/alerts`; delivery requires Resend configuration and migration 007. Admins can verify, expire, close, and reopen catalog listings at `/admin/jobs`; admin authorization is checked against the database on every request. To grant admin access, first register the account, then run `UPDATE users SET role = 'admin' WHERE email = 'your-account@example.com';` in MySQL and sign in again. Recruiter listings remain in `job_listings` and recruiter changes are delivered by a signed webhook, appearing on open Jobs pages within about one minute. Remotive responses are cached for six hours to respect its public API guidance; each listing links to its original source. Provider listings are not independently checked against employer pages and must not be presented as verified open vacancies. Browsing and applying do not require a PathSprout account; signing in is only needed to save a listing and track its application.
 
 The public landing page is `/`; The signed-in dashboard is `/dashboard` and the signed-in profile view is `/profile`. Profile photos and certificates are stored outside static serving, scoped to their owner, signature-checked, and limited to 5 MB and 10 MB respectively.
 
 ### Free-tier deployment
 
-The `render.yaml` blueprint deploys the API as a Render Free Docker service. It runs the numbered migrations against the database configured by `DB_NAME` before starting the API; the migration runner tracks completed files and safely skips columns already created by an interrupted additive migration. Use a separate, empty TiDB Starter database for JobTrail, not an existing application database. Set the TiDB connection host, port, user, password, and database name in Render; keep TLS enabled.
+The `render.yaml` blueprint deploys the API as a Render Free Docker service. It runs the numbered migrations against the database configured by `DB_NAME` before starting the API; the migration runner tracks completed files and safely skips columns already created by an interrupted additive migration. Use a separate, empty TiDB Starter database for PathSprout, not an existing application database. Set the TiDB connection host, port, user, password, and database name in Render; keep TLS enabled.
 
 Render's free service can sleep while idle and has an ephemeral filesystem, so persistent profile uploads need object storage. The Render blueprint expects `PROFILE_STORAGE=r2` and the four `R2_*` variables; R2 has not been activated because its checkout requires a payment method for over-limit usage.
 
-The GitHub Actions workflow in `.github/workflows/deploy-frontend.yml` builds and publishes the frontend to `https://habibullap2003-sys.github.io/Job-Trail/` when changes are pushed to `deploy/free-hosting`. This frontend-only test points to the existing Railway API, but that backend currently rejects the GitHub Pages origin; API-backed actions need a backend CORS configuration change, which this deployment does not make.
+Vite uses `/PathSprout/` as its base path on GitHub Actions and `/` for local/Vercel builds. The GitHub Actions workflow in `.github/workflows/deploy-frontend.yml` adds the `404.html` fallback for client-side routes and publishes from `deploy/free-hosting`. The target address is `https://habibullap2003-sys.github.io/PathSprout/`; it will only resolve after the GitHub repository and Pages settings are configured for that name. Repository renames, pushes, and deployment settings have not been changed as part of this local work.
 
-Vercel also deploys the frontend from the repository root on the Hobby plan, with `deploy/free-hosting` as its production branch and `VITE_API_BASE_URL` set to the existing Railway API. `vercel.json` routes client-side URLs to the Vite entry page so direct links such as `/jobs` work. The Railway API currently rejects both the GitHub Pages and Vercel origins; API-backed actions need a backend CORS configuration change.
+To connect GitHub Pages to the existing Railway API, configure these backend environment variables manually:
+
+```text
+CLIENT_ORIGIN=<existing allowed origins>,https://habibullap2003-sys.github.io
+APP_BASE_URL=https://habibullap2003-sys.github.io/PathSprout/
+NODE_ENV=production
+```
+
+Append the Pages origin to the existing comma-separated `CLIENT_ORIGIN` value; retain any origins still in use. Deploy the local backend CORS/cookie/link changes to the existing Railway service before expecting authenticated requests to work. Keep its database, JWT secret, and service unchanged. The updated API issues `HttpOnly; Secure; SameSite=None` session cookies for the cross-site frontend and validates the exact configured origin. Password-reset and email-change links retain the `/PathSprout/` base path. Railway has not been modified, so API-backed actions are not verified on the live site. Some browser privacy settings block third-party cookies regardless of `SameSite=None`; test authentication in the target browsers, and use a same-site API domain/proxy if that restriction applies.
+
+Vercel's existing frontend deployment and settings have not been changed. `vercel.json` keeps client-side URLs such as `/jobs` on the Vite entry page. Configure an exact Vercel origin in Railway only if that existing deployment is intended to remain connected.
 
 Free-tier limits, sleep behavior, quotas, and provider plans can change and are not guaranteed to remain free indefinitely. Keep the existing Railway deployment until the Render API, TiDB migrations, R2 uploads, and Pages frontend have all been verified.
 

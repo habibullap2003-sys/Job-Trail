@@ -32,7 +32,7 @@ function HowItWorks() {
   return (
     <section className="landing-section landing-how landing-reveal" id="how-it-works" aria-labelledby="how-title">
       <div className="landing-section-heading">
-        <p className="landing-eyebrow">HOW JOBTRAIL WORKS</p>
+        <p className="landing-eyebrow">HOW PATHSPROUT WORKS</p>
         <h2 id="how-title">Your job search, made simpler.</h2>
         <p>Discover, apply, and track your opportunities in four clear steps.</p>
       </div>
@@ -49,7 +49,7 @@ function HowItWorks() {
           </article>
         ))}
       </div>
-      <p className="landing-steps-note">JobTrail links to the original employer posting. It does not prefill or submit applications.</p>
+      <p className="landing-steps-note">PathSprout links to the original employer posting. It does not prefill or submit applications.</p>
     </section>
   )
 }

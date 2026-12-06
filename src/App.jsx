@@ -19,19 +19,19 @@ const routerBasename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
 
 function ProtectedRoute({ children }) {
   const { user, isLoading } = useAuth()
-  if (isLoading) return <main className="route-loading">Loading your JobTrail workspace…</main>
+  if (isLoading) return <main className="route-loading">Loading your PathSprout workspace…</main>
   return user ? children : <Navigate to="/login" replace />
 }
 
 function PublicRoute({ children }) {
   const { user, isLoading } = useAuth()
-  if (isLoading) return <main className="route-loading">Loading your JobTrail workspace…</main>
+  if (isLoading) return <main className="route-loading">Loading your PathSprout workspace…</main>
   return user ? <Navigate to="/dashboard" replace /> : children
 }
 
 function AdminRoute({ children }) {
   const { user, isLoading } = useAuth()
-  if (isLoading) return <main className="route-loading">Loading your JobTrail workspace…</main>
+  if (isLoading) return <main className="route-loading">Loading your PathSprout workspace…</main>
   if (!user) return <Navigate to="/login" replace />
   return user.role === 'admin' ? children : <Navigate to="/dashboard" replace />
 }

@@ -10,7 +10,7 @@ function SiteFooter() {
         <div className="site-footer-brand">
           <Logo compact />
           <p>Your Career Journey Starts Here.</p>
-          <span>Discover. Apply. Track. Grow.</span>
+          <span>Discover Opportunities. Grow Your Future.</span>
         </div>
         <div className="site-footer-links">
           <div>
@@ -33,7 +33,7 @@ function SiteFooter() {
         </div>
       </div>
       <div className="site-footer-bottom">
-        <p>© {new Date().getFullYear()} JobTrail. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} PathSprout. All rights reserved.</p>
         <p id="contact-details">Official contact details will be added before public launch.</p>
       </div>
     </footer>

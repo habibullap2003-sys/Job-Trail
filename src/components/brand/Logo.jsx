@@ -3,13 +3,15 @@ import './Logo.css'
 
 function Logo({ className = '', to = '/', compact = false }) {
   return (
-    <Link className={`brand-logo ${compact ? 'brand-logo-compact' : ''} ${className}`.trim()} to={to} aria-label="JobTrail home">
+    <Link className={`brand-logo ${compact ? 'brand-logo-compact' : ''} ${className}`.trim()} to={to} aria-label="PathSprout home">
       <svg className="brand-logo-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <path d="M20 3.5c-7.5 0-13.5 5.8-13.5 13.1 0 9.2 13.5 20 13.5 20s13.5-10.8 13.5-20C33.5 9.3 27.5 3.5 20 3.5Z" fill="currentColor" />
-        <path d="M13.5 20h5l3-6 4 12 2.5-6H30" stroke="white" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx="13.5" cy="20" r="1.2" fill="white" />
+        <rect x="2" y="2" width="36" height="36" rx="12" fill="currentColor" />
+        <path d="M20 29V18" stroke="white" strokeWidth="2.2" strokeLinecap="round" />
+        <path d="M20 20C11.8 20 9.2 15.6 9.2 10.5c6.8-.2 11.2 2.8 10.8 9.5Z" fill="#CDEBD5" />
+        <path d="M20 17.8c0-6.2 4.1-9.8 10.8-9.8.2 6.2-3.1 10.1-10.8 9.8Z" fill="white" />
+        <path d="M14 30h12" stroke="white" strokeWidth="2.2" strokeLinecap="round" />
       </svg>
-      <span className="brand-logo-wordmark">Job<span>Trail</span></span>
+      <span className="brand-logo-wordmark">Path<span>Sprout</span></span>
     </Link>
   )
 }

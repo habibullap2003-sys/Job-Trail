@@ -4,7 +4,7 @@
   justify-items: center;
   overflow: hidden;
   padding: 66px 24px 72px;
-  background: linear-gradient(115deg, #5546d8 0%, #6352e8 46%, #3478f6 100%);
+  background: var(--accent);
   color: #fff;
   text-align: center;
   isolation: isolate;
@@ -15,8 +15,8 @@
   z-index: -1;
   inset: 0;
   background:
-    radial-gradient(ellipse at 2% 110%, #ff795e42, transparent 33%),
-    radial-gradient(ellipse at 100% -5%, #a78bfa59, transparent 32%);
+    radial-gradient(ellipse at 2% 110%, #21965330, transparent 33%),
+    radial-gradient(ellipse at 100% -5%, #DDF4E545, transparent 32%);
   content: "";
 }
 
@@ -56,7 +56,7 @@
 }
 
 .landing-cta-eyebrow {
-  color: #e0dcff;
+  color: #DDF4E5;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 1.2px;
@@ -73,7 +73,7 @@
 
 .landing-cta > p:not(.landing-cta-eyebrow) {
   max-width: 570px;
-  color: #e9e7ff;
+  color: #EAF7EE;
   font-size: 12px;
   line-height: 1.7;
 }
@@ -88,8 +88,8 @@
   padding: 0 18px;
   border-radius: 12px;
   background: #fff;
-  box-shadow: 0 8px 20px #20175b2e;
-  color: #4a3ac5;
+  box-shadow: 0 8px 20px #172B222e;
+  color: var(--accent-strong);
   font-size: 11px;
   font-weight: 800;
   text-decoration: none;
@@ -98,7 +98,7 @@
 
 .landing-cta-button:hover {
   transform: translateY(-2px);
-  background: #f3f1ff;
+  background: var(--accent-soft);
 }
 
 @media (max-width: 560px) {

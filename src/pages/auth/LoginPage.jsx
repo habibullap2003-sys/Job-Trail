@@ -62,7 +62,7 @@ function LoginPage() {
           </button>
         </form>
         <p className="auth-switch">
-          New to JobTrail? <Link to="/register">Create an account</Link>
+          New to PathSprout? <Link to="/register">Create an account</Link>
         </p>
       </section>
     </AuthLayout>

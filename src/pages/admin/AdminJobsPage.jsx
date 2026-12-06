@@ -56,7 +56,7 @@ function AdminJobsPage() {
       <main className="admin-jobs-content">
         <header className="admin-jobs-heading">
           <span className="admin-jobs-icon"><ShieldCheck size={23} aria-hidden="true" /></span>
-          <p className="jobs-eyebrow">JOBTRAIL ADMINISTRATION</p>
+          <p className="jobs-eyebrow">PATHSPROUT ADMINISTRATION</p>
           <h1>Job listing review</h1>
           <p>Review the original source before marking a listing verified. This does not guarantee the employer still accepts applications.</p>
         </header>
